@@ -46,7 +46,7 @@ export function pageMetadata({
           url: resolvedOgImage,
           width: 1200,
           height: 630,
-          alt: "Nexudyam logo",
+          alt: title,
         },
       ],
     },
