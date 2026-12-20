@@ -79,9 +79,6 @@ export default function ContactPage() {
                       <p className="font-bold text-foreground">Registered Office &amp; Operations</p>
                       <p className="text-muted-foreground mt-1">
                         Kanpur, Uttar Pradesh, India
-                        <span className="block text-[11px] text-neutral-400 mt-1">
-                          {"{{TODO: confirm with CA/lawyer if registered address is legally required on contact page}}"}
-                        </span>
                       </p>
                       <p className="text-xs text-brand font-medium mt-1">Remote-first nationwide delivery across India</p>
                     </div>
