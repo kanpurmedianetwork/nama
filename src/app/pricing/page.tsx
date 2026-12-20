@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Transparent Digital Marketing Packages for Indian MSMEs | Nexudyam",
+  title: "Digital Marketing Packages for Indian MSMEs | Nexudyam",
   description: "Simple monthly packages starting ₹4,999. Brand identity, social media, ads management, and website development for Indian small businesses.",
   path: "/pricing",
 });

@@ -90,7 +90,7 @@ export function UseCaseShowcase() {
   return (
     <div className="mt-16 pt-12 border-t border-neutral-200/80">
       <div className="text-center max-w-2xl mx-auto mb-8">
-        <span className="text-xs font-mono font-semibold uppercase tracking-wider text-neutral-400 block mb-1">
+        <span className="text-xs font-mono font-semibold uppercase tracking-wider text-neutral-600 block mb-1">
           Interactive Deliverable Blueprints
         </span>
         <h3 className="font-display font-bold text-2xl md:text-3xl text-foreground">

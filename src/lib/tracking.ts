@@ -1,16 +1,12 @@
-/**
- * GTM and GA4 Event Tracking Utility
- * Pushes events to dataLayer and window.gtag without breaking existing setups.
- */
+/** Pushes analytics events into Google Tag Manager's data layer. */
 
 declare global {
   interface Window {
-    dataLayer?: Record<string, any>[];
-    gtag?: (...args: any[]) => void;
+    dataLayer?: Record<string, unknown>[];
   }
 }
 
-export function pushDataLayerEvent(event: string, params: Record<string, any> = {}) {
+export function pushDataLayerEvent(event: string, params: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;
 
   window.dataLayer = window.dataLayer || [];
@@ -19,12 +15,9 @@ export function pushDataLayerEvent(event: string, params: Record<string, any> = 
     ...params,
   });
 
-  if (typeof window.gtag === "function") {
-    window.gtag("event", event, params);
-  }
 }
 
-export function trackWhatsAppClick(customParams: Record<string, any> = {}) {
+export function trackWhatsAppClick(customParams: Record<string, unknown> = {}) {
   const pagePath = typeof window !== "undefined" ? window.location.pathname : "";
   const pageTitle = typeof document !== "undefined" ? document.title : "";
 

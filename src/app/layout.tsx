@@ -27,8 +27,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nexudyam.in"),
-  title: "Nexudyam | Lead-Generation Marketing for Startups & MSMEs",
-  description: "We help startups and MSMEs across India get more leads with Meta & Google Ads, conversion-ready websites, brand identity and AI-assisted content. Get a free lead audit.",
+  title: "Nexudyam | Lead Generation for Indian MSMEs",
+  description: "More leads for Indian startups and MSMEs through Meta & Google Ads, fast websites, brand identity and AI-assisted content. Get a free lead audit.",
   alternates: {
     canonical: "/",
   },
@@ -37,21 +37,21 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "https://www.nexudyam.in",
     siteName: "Nexudyam",
-    title: "Nexudyam | Lead-Generation Marketing for Startups & MSMEs",
-    description: "We help startups and MSMEs across India get more leads with Meta & Google Ads, conversion-ready websites, brand identity and AI-assisted content. Get a free lead audit.",
+    title: "Nexudyam | Lead Generation for Indian MSMEs",
+    description: "More leads for Indian startups and MSMEs through Meta & Google Ads, fast websites, brand identity and AI-assisted content. Get a free lead audit.",
     images: [
       {
         url: "https://www.nexudyam.in/og/home.png",
         width: 1200,
         height: 630,
-        alt: "Nexudyam | Lead-Generation Marketing for Startups & MSMEs",
+        alt: "Nexudyam | Lead Generation for Indian MSMEs",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nexudyam | Lead-Generation Marketing for Startups & MSMEs",
-    description: "We help startups and MSMEs across India get more leads with Meta & Google Ads, conversion-ready websites, brand identity and AI-assisted content. Get a free lead audit.",
+    title: "Nexudyam | Lead Generation for Indian MSMEs",
+    description: "More leads for Indian startups and MSMEs through Meta & Google Ads, fast websites, brand identity and AI-assisted content. Get a free lead audit.",
     images: ["https://www.nexudyam.in/og/home.png"],
   },
   robots: {
@@ -88,20 +88,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
       </head>
       <body className="bg-background text-foreground min-h-screen flex flex-col">
-        {/* Google tag (gtag.js) - loaded asynchronously via lazyOnload to protect Core Web Vitals */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-0MD8HBWCWH"
-          strategy="lazyOnload"
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-0MD8HBWCWH');
-          `}
-        </Script>
-        {/* Google Tag Manager - loaded asynchronously via lazyOnload */}
+        {/* Google Tag Manager is the single analytics entry point; configure GA4 tags in its container. */}
         <Script id="google-tag-manager" strategy="lazyOnload">
           {`
           (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

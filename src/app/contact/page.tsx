@@ -5,7 +5,7 @@ import { WHATSAPP_URL, CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/constants";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Contact Nexudyam | Lead-Generation Partner for Startups & MSMEs",
+  title: "Contact Nexudyam | Growth Marketing Support",
   description: "Reach Nexudyam on WhatsApp, call +91-9161881100, or fill our contact form. We respond within 4 hours on business days.",
   path: "/contact",
 });

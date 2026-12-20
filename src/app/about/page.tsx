@@ -2,7 +2,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "About Nexudyam | Lead-Generation Marketing for Indian Startups & MSMEs",
+  title: "About Nexudyam | Marketing for Indian Startups & MSMEs",
   description: "Nexudyam was founded in 2026 by Akash Kumar to give Indian startups and small businesses transparent, problem-led lead generation and digital marketing.",
   path: "/about",
 });
