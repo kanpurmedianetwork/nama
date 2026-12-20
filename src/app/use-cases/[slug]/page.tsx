@@ -7,7 +7,7 @@ import {
   Target, 
   Layers, 
   Calendar, 
-  HelpCircle, 
+
   Sparkles,
   FileText
 } from "lucide-react";
@@ -194,7 +194,7 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
           {/* Visual Deliverable Blueprint Mockup */}
           <div className="mt-16 pt-12 border-t border-neutral-100">
             <div className="text-center mb-8 max-w-xl mx-auto">
-              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-neutral-400 block mb-1">
+              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-neutral-600 block mb-1">
                 Visual Deliverable Blueprint
               </span>
               <h3 className="font-display font-bold text-2xl text-foreground">

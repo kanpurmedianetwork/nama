@@ -46,7 +46,7 @@ import { UseCaseShowcase } from "@/components/ui/UseCaseShowcase";
 
 export const metadata = pageMetadata({
   title: "Nexudyam | Lead-Generation Marketing for Startups & MSMEs",
-  description: "We help startups and MSMEs across India get more leads with Meta & Google Ads, conversion-ready websites, brand identity and AI-assisted content. Get a free lead audit.",
+  description: "More leads for Indian startups and MSMEs through Meta & Google Ads, fast websites, brand identity and AI-assisted content. Get a free lead audit.",
   path: "/",
   ogImage: "/og/home.png",
 });
@@ -64,7 +64,7 @@ export default function Home() {
       ))}
 
       {/* 1. HERO SECTION */}
-      <section className="relative pt-20 pb-16 md:pt-32 md:pb-24 overflow-hidden border-b border-border/60">
+      <section id="home-hero" className="relative pt-20 pb-16 md:pt-32 md:pb-24 overflow-hidden border-b border-border/60">
         <HeroBackground />
         <div className="container relative z-10 mx-auto px-6 max-w-5xl text-center">
           {/* Eyebrow badge */}
@@ -77,7 +77,7 @@ export default function Home() {
           </div>
 
           {/* Architectural H1 */}
-          <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-foreground mb-6 leading-[1.08] max-w-4xl mx-auto">
+          <h1 className="font-display text-3xl sm:text-6xl md:text-7xl font-bold tracking-tight text-foreground mb-6 leading-[1.08] max-w-4xl mx-auto">
             Getting Traffic but Not Enough Leads? We Fix What&apos;s Broken Between the Click and the Customer.
           </h1>
           
