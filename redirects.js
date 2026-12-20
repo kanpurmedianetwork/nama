@@ -11,6 +11,11 @@ module.exports = [
     destination: "https://www.nexudyam.in/:path*",
     statusCode: 301,
   },
+  {
+    source: "/artist-management",
+    destination: "/services",
+    statusCode: 301,
+  },
   // Permanent 301 redirects for service URLs dropping -kanpur
   {
     source: "/services/website-development-kanpur",

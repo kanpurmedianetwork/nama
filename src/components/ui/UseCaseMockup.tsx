@@ -70,11 +70,6 @@ const SLUG_TO_REEL: Record<string, { video: string; poster: string; title: strin
     poster: "/reels/home-decor_poster.jpg",
     title: "Home Decor & Showrooms Reel"
   },
-  "creators-artists": {
-    video: "/reels/d2c-fashion.mp4",
-    poster: "/reels/d2c-fashion_poster.jpg",
-    title: "Brand Monetization Reel"
-  }
 };
 
 function ReelPlayerView({ reel, industry }: { reel: { video: string; poster: string; title: string }; industry: string }) {
@@ -147,8 +142,6 @@ function renderMockupBySlug(slug: string, industry: string, className = "") {
       return <B2BMockup industry={industry || "B2B Manufacturers & Exporters"} className={className} />;
     case "home-local-services":
       return <HomeServicesMockup industry={industry || "Home & Local Services"} className={className} />;
-    case "creators-artists":
-      return <CreatorMockup industry={industry || "Creators & Artists"} className={className} />;
     default:
       return <GeneralFunnelMockup industry={industry || "Service Business"} className={className} />;
   }
@@ -806,79 +799,6 @@ function HomeServicesMockup({ industry, className = "" }: { industry: string; cl
           <div className="text-center pt-1">
             <span className="text-[11px] text-neutral-400 font-mono">
               Setup: Google Call-Only Ads + GBP Territory Optimization + WhatsApp Dispatcher
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/**
- * 9. CREATORS & ARTISTS MOCKUP:
- * Mobile Electronic Press Kit (EPK), Showreels & Corporate Gig Inquiries
- */
-function CreatorMockup({ industry, className = "" }: { industry: string; className?: string }) {
-  return (
-    <div className={`relative max-w-md mx-auto select-none ${className}`}>
-      <div className="bg-neutral-950 p-3 sm:p-4 rounded-[36px] border-4 border-neutral-800 shadow-2xl">
-        <div className="w-28 h-4 bg-neutral-900 rounded-full mx-auto mb-3 flex items-center justify-center">
-          <div className="w-3 h-3 rounded-full bg-neutral-800 mr-2" />
-          <div className="w-8 h-1.5 rounded-full bg-neutral-800" />
-        </div>
-
-        <div className="bg-neutral-900 rounded-[24px] p-4 text-white space-y-3.5">
-          <div className="bg-neutral-800 p-3.5 rounded-2xl border border-neutral-700 space-y-2">
-            <div className="flex items-center justify-between">
-              <div>
-                <span className="text-[10px] font-mono uppercase bg-purple-500/15 text-purple-400 px-2 py-0.5 rounded font-semibold">
-                  Verified Artist
-                </span>
-                <h4 className="font-bold text-sm text-white mt-1">Kabir Live | Indie &amp; Sufi Fusion Band</h4>
-              </div>
-              <span className="text-xs text-neutral-400">Pan-India Tour</span>
-            </div>
-
-            <div className="bg-neutral-950/80 p-2.5 rounded-xl border border-neutral-800 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-purple-600 flex items-center justify-center text-white">
-                  <Play size={11} fill="currentColor" />
-                </div>
-                <div>
-                  <span className="text-xs font-semibold text-white block">2026 Live Showreel</span>
-                  <span className="text-[10px] text-neutral-400">Festivals, College &amp; Weddings</span>
-                </div>
-              </div>
-              <span className="text-[10px] text-purple-300 font-mono">03:42</span>
-            </div>
-          </div>
-
-          <div className="bg-neutral-950 p-3.5 rounded-2xl border border-neutral-800 space-y-2.5">
-            <div className="flex items-center justify-between text-xs border-b border-neutral-800 pb-2">
-              <span className="font-semibold text-neutral-200">Official Booking &amp; Tech Rider</span>
-              <span className="text-purple-400 text-[10px] font-mono">Instant Quote</span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="bg-neutral-900 p-2 rounded-lg border border-neutral-800 text-center">
-                <span className="text-[10px] text-neutral-400 block">Performance</span>
-                <span className="font-bold text-white text-xs">90 Min Set</span>
-              </div>
-              <div className="bg-neutral-900 p-2 rounded-lg border border-neutral-800 text-center">
-                <span className="text-[10px] text-neutral-400 block">Tech Rider</span>
-                <span className="font-bold text-emerald-400 text-xs">Download PDF</span>
-              </div>
-            </div>
-
-            <div className="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-2.5 px-3 rounded-xl text-xs text-center flex items-center justify-center gap-1.5 shadow-sm">
-              <MessageSquare size={13} />
-              <span>Inquire Corporate &amp; College Gig Availability</span>
-            </div>
-          </div>
-
-          <div className="text-center pt-1">
-            <span className="text-[11px] text-neutral-400 font-mono">
-              Setup: Digital Press Kit + Showreel Landing Page + Dedicated Booking Flow
             </span>
           </div>
         </div>

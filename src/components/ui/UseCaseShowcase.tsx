@@ -73,13 +73,6 @@ const allUseCases = [
     badge: "Google Call-Only Ads",
     summary: "Emergency doorstep repair bookings and contractor inquiries via mobile Google Call ads and automated technician dispatch alerts."
   },
-  {
-    slug: "creators-artists",
-    industry: "Creators & Artists",
-    icon: Sparkles,
-    badge: "Digital Press Kit & Gigs",
-    summary: "Authoritative artist portfolio website, video showreel showcases, and dedicated inquiry forms for corporate events and brand sponsorships."
-  }
 ];
 
 export function UseCaseShowcase() {
@@ -94,14 +87,14 @@ export function UseCaseShowcase() {
           Interactive Deliverable Blueprints
         </span>
         <h3 className="font-display font-bold text-2xl md:text-3xl text-foreground">
-          See What We Build For All 9 Industries
+          See What We Build For All 8 Industries
         </h3>
         <p className="text-neutral-500 text-xs md:text-sm mt-2">
           Select any industry below to preview the exact customer acquisition setup and conversion interface we engineer:
         </p>
       </div>
 
-      {/* Tabs for all 9 industries */}
+      {/* Tabs for all 8 industries */}
       <div className="flex flex-wrap items-center justify-center gap-2 mb-10 max-w-5xl mx-auto">
         {allUseCases.map((item) => {
           const Icon = item.icon;

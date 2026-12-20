@@ -38,7 +38,6 @@ export function Footer() {
               <li><Link href="/services/social-media-marketing" className="text-sm text-muted-foreground hover:text-brand">Social Media Marketing</Link></li>
               <li><Link href="/services/ai-content-marketing" className="text-sm text-muted-foreground hover:text-brand">AI Content Marketing</Link></li>
               <li><Link href="/ecom-websites" className="text-sm text-muted-foreground hover:text-brand">Shopify & E-commerce</Link></li>
-              {/* {{TODO: confirm whether to restore Artist Management if strategy finalized}} */}
             </ul>
           </div>
 

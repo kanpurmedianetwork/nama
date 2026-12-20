@@ -476,37 +476,4 @@ export const useCasesData: UseCaseItem[] = [
     relatedSolutions: [{ title: "I don't show up on Google or Maps", href: "/solutions/not-showing-on-google" }],
     relatedServices: [{ title: "Google Business Profile", href: "/services/google-business-profile" }]
   },
-  {
-    slug: "creators-artists",
-    industry: "Creators & Artists",
-    headline: "Build Digital Presence, Brand Deals & Event Bookings for Creators",
-    metaTitle: "Digital Marketing & Growth for Creators & Artists | Nexudyam",
-    metaDescription: "Establish professional media kits, portfolio websites, and booking pipelines for musical artists, creators, and public speakers.",
-    situation: "Musicians, creators, performers, and speakers often manage bookings via messy DMs without a professional portfolio, verified web presence, or structured brand collaboration pipeline.",
-    typicalGoal: "Streamline event bookings, build an authoritative digital press kit, and capture paid brand partnership inquiries.",
-    whatWeSetUp: {
-      channels: ["Digital Press Kit & Portfolio Website", "Instagram Authority Positioning", "Inquiry Routing Bot"],
-      assets: ["Artist portfolio website with video showreels", "Rate card and tech rider PDF", "Direct booking inquiry funnel"]
-    },
-    examplePlan: {
-      budgetRange: "₹10,000 - ₹20,000/month",
-      activities: ["Portfolio website development", "Content calendar for showreels", "Direct booking inquiries setup"]
-    },
-    expectedTimeline: [
-      {
-        phase: "Month 1",
-        duration: "30 days",
-        deliverables: "Launch portfolio site and digital rate card, optimize social link-in-bio.",
-        outcomePlaceholder: "{{TODO: real result - event booking conversion rate}}"
-      }
-    ],
-    faqs: [
-      {
-        question: "How does a custom portfolio website help creators get higher booking rates?",
-        answer: "Corporate event organizers and festival managers prefer booking artists with verified websites, professional tech riders, and clear contact channels over informal Instagram DM conversations."
-      }
-    ],
-    relatedSolutions: [{ title: "I'm launching a brand or product", href: "/solutions/brand-or-product-launch" }],
-    relatedServices: [{ title: "Website Development", href: "/services/website-development" }]
-  }
 ];

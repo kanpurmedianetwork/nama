@@ -25,8 +25,7 @@ import {
   Utensils,
   Store,
   Factory,
-  Wrench,
-  Sparkles
+  Wrench
 } from "lucide-react";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 import { PricingCard } from "@/components/ui/PricingCard";
@@ -350,7 +349,6 @@ export default function Home() {
               { title: "D2C & Fashion", slug: "d2c-fashion", icon: <Store size={20} />, desc: "Shopify stores, catalog ads & low RTO checkout." },
               { title: "B2B Manufacturers & Exporters", slug: "b2b-manufacturers-exporters", icon: <Factory size={20} />, desc: "Wholesale RFQs & technical procurement SEO." },
               { title: "Home & Local Services", slug: "home-local-services", icon: <Wrench size={20} />, desc: "Direct customer calls & service territory SEO." },
-              { title: "Creators & Artists", slug: "creators-artists", icon: <Sparkles size={20} />, desc: "Press kits, showreels & event booking funnels." },
             ].map((uc) => (
               <Link
                 key={uc.slug}
