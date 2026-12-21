@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle2, Clock, IndianRupee, ArrowRight, ShieldCheck, Laptop, Globe, Layers } from "lucide-react";
+import { CheckCircle2, Clock, IndianRupee } from "lucide-react";
 import { Accordion } from "@/components/ui/Accordion";
 import { JsonLd, breadcrumbs, serviceSchema, faqPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
-import { WHATSAPP_URL } from "@/lib/constants";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { STANDALONE_WEBSITE_PRICE_INR, PRICING_PACKAGES } from "@/lib/constants";
 
 export const metadata = pageMetadata({
   title: "Website Development Services for Startups & MSMEs | Nexudyam",
@@ -73,7 +74,7 @@ export default function WebsiteDevelopmentPage() {
             </h1>
             <div className="p-6 bg-surface border-l-4 border-brand rounded-r-2xl">
               <p className="text-lg text-foreground font-medium leading-relaxed">
-                Nexudyam provides custom website development for businesses, MSMEs, and startups across India. We engineer mobile-responsive, fast-loading websites built with Next.js or WordPress, complete with on-page SEO, contact forms, and security configurations. Every project includes structured metadata and technical optimization designed to convert visitors into business inquiries nationwide.
+                Nexudyam provides custom website development for businesses, MSMEs, and startups across India. We engineer mobile-responsive, fast-loading websites built with Next.js or WordPress, complete with on-page SEO, direct WhatsApp contact paths, and security configurations. Projects can include structured metadata and technical optimization according to the agreed scope.
               </p>
             </div>
           </header>
@@ -86,8 +87,8 @@ export default function WebsiteDevelopmentPage() {
               </div>
               <div>
                 <p className="text-xs font-mono uppercase text-muted-foreground">Standard Pricing</p>
-                <p className="text-2xl font-display font-bold text-foreground">₹9,999</p>
-                <p className="text-xs text-muted-foreground">Included within Grow package or one-time</p>
+                <p className="text-2xl font-display font-bold text-foreground">₹{new Intl.NumberFormat("en-IN").format(STANDALONE_WEBSITE_PRICE_INR)}</p>
+                <p className="text-xs text-muted-foreground">One-time standalone; also included in Grow ({PRICING_PACKAGES.Grow.displayPrice}/month)</p>
               </div>
             </div>
             <div className="flex items-center gap-4 p-6 bg-surface rounded-2xl border border-border">
@@ -107,7 +108,7 @@ export default function WebsiteDevelopmentPage() {
             <div className="relative h-[320px] md:h-[440px] w-full">
               <Image
                 src="/services/website-development.jpg"
-                alt="Modern Next.js Web Engineering & Performance Dashboard"
+                alt="Illustrative website development and performance dashboard mockup"
                 fill
                 priority
                 className="object-cover object-center grayscale contrast-110 group-hover:scale-102 transition-all duration-700"
@@ -117,7 +118,7 @@ export default function WebsiteDevelopmentPage() {
               <div className="absolute bottom-6 left-6 right-6 p-6 backdrop-blur-md bg-black/60 border border-white/10 rounded-xl">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                  <span className="text-xs uppercase tracking-wider font-mono text-neutral-300 font-semibold">100/100 Core Web Vitals</span>
+                  <span className="text-xs uppercase tracking-wider font-mono text-neutral-300 font-semibold">Illustrative demonstration</span>
                 </div>
                 <p className="font-display font-bold text-lg md:text-xl text-white">High-Speed Next.js &amp; Shopify Commerce Architecture</p>
                 <p className="text-xs md:text-sm text-neutral-300 mt-1">
@@ -186,14 +187,10 @@ export default function WebsiteDevelopmentPage() {
             <p className="text-white/80 max-w-xl mx-auto mb-8 text-base">
               Get in touch with our web engineering team to discuss your project scope and receive a transparent quote and lead-generation audit.
             </p>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white text-brand px-8 py-4 rounded-full font-bold hover:bg-accent transition-colors"
-            >
-              Discuss Your Website on WhatsApp <ArrowRight size={18} />
-            </a>
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <WhatsAppButton text="Discuss Your Website" serviceKey="website-development" eventType="service" buttonLocation="service_page_cta" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-8 py-4 font-bold text-brand transition-colors hover:bg-accent" />
+              <WhatsAppButton text="Standalone Website" serviceKey="standalone-website" serviceName="Standalone Website Development" eventType="service" buttonLocation="standalone_website_cta" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/60 px-6 py-4 font-bold text-white transition-colors hover:bg-white/10" />
+            </div>
           </div>
         </div>
       </div>

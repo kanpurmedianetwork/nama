@@ -53,7 +53,7 @@ export default function ServicesPage() {
             />
             <ServiceCard 
               title="Ads Campaign Setup"
-              description="Starting at ₹2,000 ad spend — any budget."
+              description="Campaign setup and management; platform spend is separate."
               features={["Meta Ads (FB + Insta)", "Google Search & Display", "A/B testing & reporting"]}
               icon={<Megaphone size={24} />}
               href="/services/meta-google-ads"
@@ -78,7 +78,7 @@ export default function ServicesPage() {
             <ServiceCard 
               title="AI Content Marketing"
               description="Fast Reels scripts, blog posts, and calendar planning."
-              features={["AI Reels & blog scripts", "WhatsApp broadcast content", "30-day calendars in 48h"]}
+              features={["AI Reels & blog scripts", "WhatsApp broadcast content", "30-day calendar planning"]}
               icon={<Cpu size={24} />}
               href="/services/ai-content-marketing"
               imageSrc="/services/ai-content-marketing.jpg"
@@ -141,7 +141,7 @@ export default function ServicesPage() {
               </div>
               <div className="text-muted-foreground leading-relaxed space-y-4">
                 <p>
-                  Organic reach takes time, but paid advertising is the fastest way to get immediate leads and conversions. Nexudyam specializes in setting up and managing high-converting Meta Ads (Facebook & Instagram) and Google Ads (Search, Display, and Maps) campaigns. We assist growing businesses in launching targeted ad campaigns starting with budgets as low as ₹2,000 in ad spend. We perform detailed audience research, construct compelling ad copy, run A/B copy tests, and configure conversion tracking.
+                  Organic reach and paid advertising serve different goals and time horizons. Nexudyam sets up and manages Meta Ads (Facebook and Instagram) and Google Ads campaigns. Platform advertising spend is paid directly to the relevant platform and is separate from Nexudyam&apos;s service fee. Recommended spend depends on your market, audience and campaign objectives, and is discussed before launch.
                 </p>
                 <p>
                   Whether you are seeking direct phone calls, map directions, website traffic, or WhatsApp inquiries, we optimize your ad spend for the highest conversion rates. With weekly optimizations and transparent monthly reporting, we track which campaigns deliver the highest return on investment. This data-driven strategy ensures your marketing budget is spent directly on acquiring customers rather than wasting impressions on irrelevant audiences. Our campaign managers stay updated on the latest shifts in Google and Meta algorithms, avoiding common pitfalls like broad-match keyword bleeding or poor audience segmentation. We focus purely on low cost-per-lead (CPL) and high return on ad spend (ROAS) for your business.
@@ -165,7 +165,7 @@ export default function ServicesPage() {
                   Your website is your digital office—it is where conversions happen. Nexudyam builds fast, responsive, and SEO-optimized business websites on modern developer stacks like Next.js. We specialize in creating high-performance 5-page business profile sites and full-service e-commerce stores on Shopify. Every website we build is optimized for mobile responsiveness and speed from day one, ensuring that pages load in milliseconds to keep bounce rates low. We include search engine optimization, domain routing, custom typography, secure hosting configuration, and a Google Business Profile setup as part of our web development package.
                 </p>
                 <p>
-                  A fast, beautifully designed website increases user trust and elevates your professional brand. This ensures that when prospective clients find your site, they are guided by clear navigation paths directly to call or message you, maximizing your conversion funnel. We avoid clunky website builders that slow down your load speed. By coding clean, lightweight structures, we guarantee that your website ranks well in Core Web Vitals audits. We also make it easy to update contents, allowing your site to evolve as your business scales.
+                  A fast, beautifully designed website increases user trust and elevates your professional brand. This ensures that when prospective clients find your site, they are guided by clear navigation paths directly to call or message you, maximizing your conversion funnel. We avoid clunky website builders that slow down your load speed. We focus on clean, lightweight structures and review website performance during delivery. We also make it easy to update contents, allowing your site to evolve as your business scales.
                 </p>
                 <div className="pt-2">
                   <Link href="/services/website-development" className="inline-flex items-center gap-2 text-brand font-semibold hover:underline">
@@ -183,7 +183,7 @@ export default function ServicesPage() {
               </div>
               <div className="text-muted-foreground leading-relaxed space-y-4">
                 <p>
-                  For retail showrooms, restaurants, clinics, and service-area providers across India, ranking on Google Maps is the most profitable digital channel. Nexudyam&apos;s local SEO services claim, verify, and fully optimize your Google Business Profile (GBP) to put your business in Google&apos;s local 3-pack. We enforce strict Name, Address, and Phone (NAP) consistency across directories, set up accurate categories, upload geotagged photos, and establish weekly posting schedules. We also implement a review acquisition plan to help you collect positive customer reviews containing high-intent keywords.
+                  For retail showrooms, restaurants, clinics, and service-area providers across India, ranking on Google Maps is the most profitable digital channel. Nexudyam&apos;s local SEO services help you claim, verify, and improve your Google Business Profile (GBP) for local search visibility. We enforce strict Name, Address, and Phone (NAP) consistency across directories, set up accurate categories, upload geotagged photos, and establish weekly posting schedules. We also implement a review acquisition plan to help you collect positive customer reviews containing high-intent keywords.
                 </p>
                 <p>
                   Local SEO ensures that when a customer searches for your services &apos;near me&apos; or in your service area, your profile appears immediately with directions, call buttons, and opening hours. This local search optimization drives immediate store foot traffic, direct phone calls, and highly qualified inquiries from customers ready to buy. We build dozens of local citations on high-authority Indian business directories like JustDial, IndiaMART, and trade portals. This search engine validation reinforces your geographic authority, making it easier to outrank competitors across multi-city markets.
@@ -204,7 +204,7 @@ export default function ServicesPage() {
               </div>
               <div className="text-muted-foreground leading-relaxed space-y-4">
                 <p>
-                  Content creation is often a bottleneck for early-stage marketing, but modern workflows have transformed speed and affordability. Nexudyam&apos;s AI-assisted content marketing combines automated research and draft generation with experienced human editors to deliver 30-day social calendars and ad creatives in 48 hours. By streamlining production workflows, we pass operational savings directly to founders with no bloated management retainers. We don&apos;t produce generic text; our editorial team refines every post to ensure it captures authentic industry context and speaks directly to your ideal customer.
+                  Content creation is often a bottleneck for early-stage marketing, but modern workflows have transformed speed and affordability. Nexudyam&apos;s AI-assisted content marketing combines research and draft generation with human editing to prepare 30-day social calendars and ad creatives. Delivery timing depends on the agreed scope. By streamlining production workflows, we pass operational savings directly to founders with no bloated management retainers. We don&apos;t produce generic text; our editorial team refines every post to ensure it captures authentic industry context and speaks directly to your ideal customer.
                 </p>
                 <p>
                   This hybrid system gives startups and MSMEs a high volume of consistent, high-quality content that engages audiences without the bloated retainer budgets of traditional agencies. This cost-efficient approach allows even micro-enterprises to run robust content campaigns that build authority and drive organic traffic. From scripts that hook viewer attention in the first 3 seconds of a Reel to detailed blog articles structured to answer search engine queries, we calibrate our AI systems for conversion. This ensures that you stay top-of-mind for your audience while keeping your overhead low.

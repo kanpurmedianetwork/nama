@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle2, Clock, IndianRupee, ArrowRight, Megaphone } from "lucide-react";
+import { CheckCircle2, Clock, IndianRupee } from "lucide-react";
 import { Accordion } from "@/components/ui/Accordion";
 import { JsonLd, breadcrumbs, serviceSchema, faqPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
-import { WHATSAPP_URL } from "@/lib/constants";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { PRICING_PACKAGES } from "@/lib/constants";
 
 export const metadata = pageMetadata({
   title: "Meta & Google Ads Management for Startups & MSMEs | Nexudyam",
@@ -20,15 +21,15 @@ const faqs = [
   },
   {
     question: "What is the minimum recommended ad budget?",
-    answer: "We recommend starting with at least ₹3,000 to ₹5,000 per month in direct platform ad spend to test and scale customer acquisition.",
+    answer: "Advertising spend is paid directly to Google or Meta and is separate from Nexudyam's service fee. The amount depends on your market, audience, campaign objective and available budget; we will discuss it before launch."
   },
   {
     question: "How do we receive inquiries from ads?",
-    answer: "Inquiries can be routed directly to your business WhatsApp number, direct telephone calls, or a dedicated website lead capture form.",
+    answer: "Campaigns can direct interested people to your business WhatsApp, phone number or website. The destination is chosen with you during setup."
   },
   {
     question: "How soon can we expect inquiries?",
-    answer: "Active campaigns begin generating impressions and clicks within 24 hours of platform review approval.",
+    answer: "Campaign delivery starts after the platform reviews and approves the ads. Timing and results vary by account, market and ad content."
   },
 ];
 
@@ -86,8 +87,8 @@ export default function MetaGoogleAdsPage() {
               </div>
               <div>
                 <p className="text-xs font-mono uppercase text-muted-foreground">Monthly Management Fee</p>
-                <p className="text-2xl font-display font-bold text-foreground">₹9,999</p>
-                <p className="text-xs text-muted-foreground">Platform ad spend starting from ₹3,000</p>
+                <p className="text-2xl font-display font-bold text-foreground">{PRICING_PACKAGES.Grow.displayPrice}/month</p>
+                <p className="text-xs text-muted-foreground">Agency fee; platform advertising spend is separate</p>
               </div>
             </div>
             <div className="flex items-center gap-4 p-6 bg-surface rounded-2xl border border-border">
@@ -117,7 +118,7 @@ export default function MetaGoogleAdsPage() {
               <div className="absolute bottom-6 left-6 right-6 p-6 backdrop-blur-md bg-black/60 border border-white/10 rounded-xl">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                  <span className="text-xs uppercase tracking-wider font-mono text-neutral-300 font-semibold">Verified ROAS Architecture</span>
+                  <span className="text-xs uppercase tracking-wider font-mono text-neutral-300 font-semibold">Illustrative campaign mockup</span>
                 </div>
                 <p className="font-display font-bold text-lg md:text-xl text-white">Multi-Channel Paid Funnels &amp; Conversion Tracking</p>
                 <p className="text-xs md:text-sm text-neutral-300 mt-1">
@@ -186,14 +187,10 @@ export default function MetaGoogleAdsPage() {
             <p className="text-white/80 max-w-xl mx-auto mb-8 text-base">
               Talk to our paid media team on WhatsApp to evaluate the ideal initial ad budget and campaign plan for your business.
             </p>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white text-brand px-8 py-4 rounded-full font-bold hover:bg-accent transition-colors"
-            >
-              Discuss Paid Ads on WhatsApp <ArrowRight size={18} />
-            </a>
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <WhatsAppButton text="Ask about Google Ads" serviceKey="google-ads" eventType="service" buttonLocation="google_ads_service_cta" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-bold text-brand transition-colors hover:bg-accent" />
+              <WhatsAppButton text="Ask about Meta Ads" serviceKey="meta-ads" eventType="service" buttonLocation="meta_ads_service_cta" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/60 px-7 py-4 font-bold text-white transition-colors hover:bg-white/10" />
+            </div>
           </div>
         </div>
       </div>

@@ -31,12 +31,11 @@ import { ServiceCard } from "@/components/ui/ServiceCard";
 import { PricingCard } from "@/components/ui/PricingCard";
 import { Accordion } from "@/components/ui/Accordion";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { HERO_CTA_TEXT, HERO_SUB_CTA_TEXT, WHATSAPP_URL } from "@/lib/constants";
-import { LeadForm } from "@/components/ui/LeadForm";
+import { HERO_CTA_TEXT, HERO_SUB_CTA_TEXT } from "@/lib/constants";
+import { WhatsAppRequirementBuilder } from "@/components/ui/WhatsAppRequirementBuilder";
 import { pageMetadata } from "@/lib/metadata";
 import { faqPage } from "@/lib/schema";
 import { Marquee } from "@/components/reactbits/Marquee";
-import { CountUp } from "@/components/reactbits/CountUp";
 import { HeroBackground } from "@/components/reactbits/HeroBackground";
 import { RotatingText } from "@/components/reactbits/RotatingText";
 import { publishedCaseStudies } from "@/lib/case-studies-data";
@@ -44,8 +43,8 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { UseCaseShowcase } from "@/components/ui/UseCaseShowcase";
 
 export const metadata = pageMetadata({
-  title: "Nexudyam | Lead-Generation Marketing for Startups & MSMEs",
-  description: "More leads for Indian startups and MSMEs through Meta & Google Ads, fast websites, brand identity and AI-assisted content. Get a free lead audit.",
+  title: "Nexudyam | Digital Growth Services for Indian MSMEs",
+  description: "Explore website development, digital advertising, branding, social media and local SEO services for Indian startups and small businesses.",
   path: "/",
   ogImage: "/og/home.png",
 });
@@ -63,11 +62,11 @@ export default function Home() {
       ))}
 
       {/* 1. HERO SECTION */}
-      <section id="home-hero" className="relative pt-20 pb-16 md:pt-32 md:pb-24 overflow-hidden border-b border-border/60">
+      <section id="home-hero" className="relative pt-8 pb-10 md:pt-14 md:pb-14 overflow-hidden border-b border-border/60">
         <HeroBackground />
         <div className="container relative z-10 mx-auto px-6 max-w-5xl text-center">
           {/* Eyebrow badge */}
-          <div className="inline-flex items-center gap-2.5 bg-white/90 backdrop-blur-xs border border-neutral-200 px-4 py-1.5 rounded-full text-xs font-semibold mb-8 text-neutral-800 shadow-xs">
+          <div className="inline-flex items-center gap-2.5 bg-white/90 backdrop-blur-xs border border-neutral-200 px-4 py-1.5 rounded-full text-xs font-semibold mb-4 text-neutral-800 shadow-xs">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -76,12 +75,12 @@ export default function Home() {
           </div>
 
           {/* Architectural H1 */}
-          <h1 className="font-display text-3xl sm:text-6xl md:text-7xl font-bold tracking-tight text-foreground mb-6 leading-[1.08] max-w-4xl mx-auto">
-            Getting Traffic but Not Enough Leads? We Fix What&apos;s Broken Between the Click and the Customer.
+          <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-foreground mb-4 leading-[1.08] max-w-4xl mx-auto text-balance">
+            Turn More Visitors Into Customers.
           </h1>
           
           {/* Service Cycling Highlight */}
-          <div className="flex flex-wrap items-center justify-center gap-2 text-base md:text-xl font-medium text-neutral-600 mb-8 min-h-[36px]">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-base md:text-xl font-medium text-neutral-600 mb-5 min-h-[36px]">
             <span>Specializing in</span>
             <RotatingText
               words={[
@@ -94,16 +93,13 @@ export default function Home() {
             />
           </div>
 
-          <p className="text-base sm:text-lg md:text-xl text-neutral-600 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-            Nexudyam helps startups and MSMEs across India turn clicks into qualified customer inquiries. We build conversion-ready websites, manage profitable Meta and Google ad campaigns, and produce AI-assisted content with zero bloated retainers.{" "}
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-foreground font-bold underline underline-offset-4 hover:opacity-75 transition-opacity">
-              Claim your free 5-point lead audit today
-            </a> before your competitors reach your next customer.
+          <p className="text-base sm:text-lg text-neutral-600 max-w-2xl mx-auto mb-6 leading-relaxed font-normal">
+            Websites, advertising, local SEO and content support for Indian startups and small businesses.
           </p>
 
           {/* Action Row: Primary WhatsApp CTA + Secondary Pricing */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-            <WhatsAppButton text={HERO_CTA_TEXT} />
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-3">
+            <WhatsAppButton text={HERO_CTA_TEXT} eventType="audit" buttonLocation="homepage_hero" customMessage="Hi Nexudyam, I would like to discuss a free audit of my website and marketing. Please share a suitable time for a no-obligation consultation." />
             <Link
               href="#pricing"
               className="inline-flex items-center justify-center border border-neutral-300 text-foreground bg-white/90 backdrop-blur-xs px-8 py-4 rounded-full text-base font-bold hover:bg-neutral-50 hover:border-neutral-400 transition-all shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
@@ -112,47 +108,9 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* Trust Guarantees */}
-          <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-2 text-xs sm:text-sm text-neutral-500 font-medium">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
-              Verified 5.0 ★ Google Rating
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
-              MSME Packages from ₹4,999/mo
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
-              Zero Lock-in Contracts
-            </span>
-          </div>
-
-          {/* Executive Results & Trust Strip */}
-          <div className="w-full max-w-4xl mx-auto mt-14 bg-white/80 backdrop-blur-md border border-neutral-200/90 rounded-2xl p-6 sm:p-8 shadow-sm">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-neutral-200/80">
-              <div className="pt-2 md:pt-0">
-                <div className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-1">
-                  <CountUp to={50} suffix="+" />
-                </div>
-                <p className="text-xs sm:text-sm text-neutral-500 font-medium">Businesses Trust Us {/* {{TODO: confirm real client count}} */}</p>
-              </div>
-              <div className="pt-4 md:pt-0 md:pl-6">
-                <p className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-1 flex items-center justify-center gap-1">
-                  5.0 <Star size={20} className="fill-amber-400 text-amber-400 inline" />
-                </p>
-                <p className="text-xs sm:text-sm text-neutral-500 font-medium">Google Maps Rating (3 reviews)</p>
-              </div>
-              <div className="pt-4 md:pt-0 md:pl-6">
-                <p className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-1">48h</p>
-                <p className="text-xs sm:text-sm text-neutral-500 font-medium">30-Day Content Delivery</p>
-              </div>
-              <div className="pt-4 md:pt-0 md:pl-6">
-                <p className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-1">₹4,999</p>
-                <p className="text-xs sm:text-sm text-neutral-500 font-medium">Starter Package Price</p>
-              </div>
-            </div>
-          </div>
+          <p className="text-xs sm:text-sm text-neutral-500 font-medium">
+            Free Consultation <span aria-hidden="true">•</span> No Obligation <span aria-hidden="true">•</span> Direct WhatsApp Chat
+          </p>
         </div>
       </section>
 
@@ -228,7 +186,7 @@ export default function Home() {
                   &ldquo;My website looks fine but doesn&apos;t convert&rdquo;
                 </h3>
                 <p className="text-neutral-600 text-sm leading-relaxed mb-6">
-                  Visitors browse and leave without filling a form or calling? We re-engineer value propositions above the fold, boost mobile speed, and install 1-click WhatsApp booking triggers.
+                  Visitors browse and leave without calling or messaging? We clarify the value proposition, improve mobile usability and add a direct WhatsApp path.
                 </p>
               </div>
               <div className="flex items-center gap-2 text-sm font-bold text-foreground group-hover:text-brand pt-4 border-t border-neutral-200/60">
@@ -291,7 +249,7 @@ export default function Home() {
                   &ldquo;I can&apos;t post consistently&rdquo;
                 </h3>
                 <p className="text-neutral-600 text-sm leading-relaxed mb-6">
-                  Too busy running operations to script Reels and design posts? We provide 30-day AI-assisted content calendars, scripts, and graphics in 48 hours. You just review and approve.
+                  Too busy running operations to plan social content? We prepare AI-assisted calendars, scripts, and graphics for your review. Scope and delivery timing are agreed before work begins.
                 </p>
               </div>
               <div className="flex items-center gap-2 text-sm font-bold text-foreground group-hover:text-brand pt-4 border-t border-neutral-200/60">
@@ -344,7 +302,7 @@ export default function Home() {
               { title: "Clinics & Doctors", slug: "clinics-doctors", icon: <Stethoscope size={20} />, desc: "Patient bookings & local Google Maps 3-Pack." },
               { title: "Salons & Wellness", slug: "salons-wellness", icon: <Scissors size={20} />, desc: "Bridal packages & appointment scheduling." },
               { title: "Coaching & Education", slug: "coaching-education", icon: <GraduationCap size={20} />, desc: "Batch enrollments & qualified student leads." },
-              { title: "Real Estate", slug: "real-estate", icon: <Building2 size={20} />, desc: "Verified buyer inquiries & site visit bookings." },
+              { title: "Real Estate", slug: "real-estate", icon: <Building2 size={20} />, desc: "Buyer inquiry and site-visit request workflows." },
               { title: "Restaurants & Cafes", slug: "restaurants-cafes", icon: <Utensils size={20} />, desc: "Weekend table reservations & local footfall." },
               { title: "D2C & Fashion", slug: "d2c-fashion", icon: <Store size={20} />, desc: "Shopify stores, catalog ads & low RTO checkout." },
               { title: "B2B Manufacturers & Exporters", slug: "b2b-manufacturers-exporters", icon: <Factory size={20} />, desc: "Wholesale RFQs & technical procurement SEO." },
@@ -407,7 +365,7 @@ export default function Home() {
             />
             <ServiceCard 
               title="Ads Campaign Setup"
-              description="Starting at ₹2,000 ad spend — any budget."
+              description="Campaign setup and management; platform spend is separate."
               features={["Meta Ads (FB + Insta)", "Google Search & Display", "A/B testing & reporting"]}
               icon={<Megaphone size={24} />}
               href="/services/meta-google-ads"
@@ -431,8 +389,8 @@ export default function Home() {
             />
             <ServiceCard 
               title="AI Content Marketing"
-              description="Typical 30-day content calendar delivered in 48 hours."
-              features={["AI Reels & blog scripts", "WhatsApp broadcast content", "30-day calendars in 48h"]}
+              description="AI-assisted calendars, scripts and content planning."
+              features={["AI Reels & blog scripts", "WhatsApp broadcast content", "30-day calendar planning"]}
               icon={<Zap size={24} />}
               href="/services/ai-content-marketing"
               imageSrc="/services/ai-content-marketing.jpg"
@@ -455,13 +413,13 @@ export default function Home() {
             AI-Powered Marketing. Agency Quality. Startup Price.
           </h2>
           <p className="text-base md:text-lg text-neutral-400 leading-relaxed max-w-3xl mx-auto mb-12">
-            We use artificial intelligence to accelerate creative production — meaning you get professional Reels scripts, ad copy, blog posts, and social content delivered faster and more efficiently than legacy agency models. Typical 30-day content calendar delivered in 48 hours via AI workflows and human editing.
+            We use AI-assisted workflows and human editing to prepare Reels scripts, ad copy, blog posts and social content. Scope and delivery schedules are agreed for each project.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto text-left">
             <div className="bg-white/5 border border-white/10 p-6 rounded-2xl">
               <Clock size={24} className="text-amber-400 mb-3" />
               <p className="font-bold text-lg mb-1">48-Hour Turnaround</p>
-              <p className="text-xs text-neutral-300 leading-relaxed">Typical 30-day content calendar delivered in 48 hours via AI workflows and human editing.</p>
+              <p className="text-xs text-neutral-300 leading-relaxed">AI-assisted content planning with human review; timing depends on the agreed scope.</p>
             </div>
             <div className="bg-white/5 border border-white/10 p-6 rounded-2xl">
               <ShieldCheck size={24} className="text-emerald-400 mb-3" />
@@ -483,10 +441,10 @@ export default function Home() {
           <div className="text-center mb-16 max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 bg-emerald-50 text-emerald-800 border border-emerald-200/80 px-4 py-1.5 rounded-full text-xs font-semibold mb-3">
               <CheckCircle2 size={14} className="text-emerald-600" />
-              <span>Google Business Profile Verified Reviews</span>
+              <span>Customer reviews on Google</span>
             </div>
             <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
-              Rated 5.0 ★ on Google Reviews
+              Customer feedback
             </h2>
             <p className="text-neutral-600 text-base md:text-lg mb-6">
               Read authentic feedback from founders, startups, and business owners who partner with Nexudyam.
@@ -606,18 +564,16 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
             <PricingCard 
               name="Launch"
-              price="₹4,999"
               target="Idea-stage businesses"
               features={[
                 "Brand identity (logo + palette + guide)",
                 "Google Business Profile setup",
                 "8 AI-powered social posts/month",
-                "WhatsApp support (4-hour response)"
+                "WhatsApp support"
               ]}
             />
             <PricingCard 
               name="Grow"
-              price="₹9,999"
               target="Growing brands"
               isPopular={true}
               features={[
@@ -630,14 +586,13 @@ export default function Home() {
             />
             <PricingCard 
               name="Scale"
-              price="₹18,999"
               target="Established businesses"
               features={[
                 "Everything in Grow, plus:",
                 "Full ads management",
                 "Event promotion (1/month)",
                 "Shopify / E-com store setup",
-                "Priority support (4-hour response)"
+                "Priority support"
               ]}
             />
           </div>
@@ -660,20 +615,14 @@ export default function Home() {
       </section>
 
       {/* 8. FINAL CTA + AUDIT FORM */}
-      <section className="py-20 md:py-24 bg-surface" id="lead-audit">
+      <section className="py-16 md:py-20 bg-surface" id="lead-audit">
         <div className="container mx-auto px-6 max-w-4xl text-center">
-          <div className="max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand mb-2 block">
-              Free 5-Point Lead Audit
-            </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Get Your Free 5-Point Lead Audit
-            </h2>
-            <p className="text-neutral-600 text-sm md:text-base leading-relaxed">
-              Fill out the form below with your details. Our strategy team will analyze your website conversion flow, local map rankings, and ad funnels, and get in touch with an actionable roadmap.
-            </p>
+          <div className="max-w-2xl mx-auto mb-8">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand mb-2 block">Free Consultation</span>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4 text-balance">Tell us what your business needs.</h2>
+            <p className="text-neutral-600 text-sm md:text-base leading-relaxed">Choose any optional details and we&apos;ll prepare a WhatsApp message for you. Nothing is submitted or stored on this site.</p>
           </div>
-          <LeadForm />
+          <WhatsAppRequirementBuilder />
         </div>
       </section>
     </>
@@ -754,7 +703,7 @@ const serviceSchemas = [
   {
     "@type": "Service",
     name: "AI Content Marketing",
-    description: "Typical 30-day content calendar delivered in 48 hours for Reels scripts, blog posts, and WhatsApp broadcast copy with human review.",
+    description: "AI-assisted Reels scripts, blog posts and WhatsApp broadcast copy with human review.",
     provider: { "@type": "Organization", name: "Nexudyam", url: "https://www.nexudyam.in" },
     url: "https://www.nexudyam.in/services/ai-content-marketing",
     areaServed: "IN",
@@ -800,11 +749,11 @@ const faqData = [
   },
   {
     question: "How does AI content marketing compare to a traditional agency?",
-    answer: "AI-assisted content marketing produces ad copy, Reels scripts, social posts, and blog outlines in 48 hours rather than weeks, at a fraction of legacy agency costs. Senior strategists edit and refine every output for regional nuances, giving MSMEs rapid execution and high creative volume without paying for agency bureaucracy."
+    answer: "AI-assisted workflows can help prepare ad copy, Reels scripts, social posts and blog outlines. Human review, project scope and delivery schedules are discussed before work begins."
   },
   {
     question: "How can I get a free lead audit from Nexudyam?",
-    answer: "You can claim a free 5-point lead audit by submitting our lead form or messaging us directly on WhatsApp at +91 91618 81100. Our team analyzes your ad traffic, landing page conversion flow, search visibility, and response systems, delivering an actionable roadmap to fix lost leads within 24 hours."
+    answer: "Start a free, no-obligation conversation with Nexudyam on WhatsApp. Share what you want to improve, and the team can discuss relevant services and next steps."
   }
 ];
 

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle2, Clock, IndianRupee, ArrowRight, Cpu } from "lucide-react";
+import { CheckCircle2, Clock, IndianRupee } from "lucide-react";
 import { Accordion } from "@/components/ui/Accordion";
 import { JsonLd, breadcrumbs, serviceSchema, faqPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
-import { WHATSAPP_URL } from "@/lib/constants";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 export const metadata = pageMetadata({
   title: "AI Content Marketing Services for Startups & MSMEs | Nexudyam",
@@ -186,14 +186,7 @@ export default function AiContentMarketingPage() {
             <p className="text-white/80 max-w-xl mx-auto mb-8 text-base">
               Request a free sample content batch customized for your business.
             </p>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white text-brand px-8 py-4 rounded-full font-bold hover:bg-accent transition-colors"
-            >
-              Request Free Sample on WhatsApp <ArrowRight size={18} />
-            </a>
+            <WhatsAppButton text="Discuss Content Marketing" serviceKey="ai-content" eventType="service" buttonLocation="service_page_cta" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-8 py-4 font-bold text-brand transition-colors hover:bg-accent" />
           </div>
         </div>
       </div>

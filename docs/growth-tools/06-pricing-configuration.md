@@ -1,0 +1,7 @@
+# Pricing configuration and approval
+
+The published standalone website anchor is centralized in `src/lib/tools/website-pricing.mjs` and exported through `STANDALONE_WEBSITE_PRICE_INR` in `src/lib/constants.ts`, preserving the existing ₹9,999 price used by the service page and WhatsApp helper. The calculator uses that anchor and includes five pages, consistent with the existing website-service offer. The current service page advertises a standard 10–14 day delivery window.
+
+The same configuration file contains editable indicative allowances for pages over five, custom design, e-commerce, payment integration, booking, CMS, extra products/languages, and rush delivery, plus a ±15% presentation range. These amounts were introduced only as transparent planning assumptions to make the requested calculator functional; they are not published service prices, approved quotes, or binding offers. The UI and methodology call them indicative, and the quotation CTA asks Nexudyam to confirm scope/pricing. Maintenance is not priced. Exclusions include taxes, domain/hosting, third-party fees, content work, and scope not listed.
+
+**Business owner decision required:** approve, revise, or remove each allowance and the ±15% range before positioning the calculator as a reliable pricing expectation. Confirm whether hosting, content, taxes, and maintenance should have separate indicative lines. Until approved, the published ₹9,999 anchor is the only sourced price; other line items remain explicitly unapproved assumptions.

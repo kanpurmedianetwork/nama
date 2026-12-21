@@ -222,7 +222,7 @@ export const useCasesData: UseCaseItem[] = [
       {
         phase: "Week 1 - 2: Campaign Architecture & Assets",
         duration: "14 days",
-        deliverables: "Design course landing page, write qualification forms, configure WhatsApp auto-responder, verify center map listing.",
+        deliverables: "Design course information page, prepare WhatsApp response guidance, and review the center map listing.",
         outcomePlaceholder: "{{TODO: real result - coaching launch timeline benchmark}}"
       },
       {
@@ -241,7 +241,7 @@ export const useCasesData: UseCaseItem[] = [
     faqs: [
       {
         question: "How do you filter out non-serious student leads who don't pick up phone calls?",
-        answer: "We replace one-click instant forms with multi-step qualification questions asking for current academic class, target exam year, and parent contact details, filtering out accidental clicks before the lead reaches your counselors."
+        answer: "We can make course information, eligibility and next steps clear in campaigns, then route interested parents and students to a direct WhatsApp discussion with your team."
       },
       {
         question: "Can we run campaigns timed specifically for seasonal admission months?",
@@ -249,7 +249,7 @@ export const useCasesData: UseCaseItem[] = [
       },
       {
         question: "How quickly can admission counselors follow up with inbound leads?",
-        answer: "With our WhatsApp routing integration, student and parent inquiries are delivered instantly to your counselor's WhatsApp or CRM within seconds of form submission, ensuring rapid follow-up while intent is highest."
+        answer: "A direct WhatsApp path lets interested students or parents start a conversation with your team. Response timing depends on your business hours and follow-up process."
       },
       {
         question: "What package is recommended for educational institutes?",
@@ -282,7 +282,7 @@ export const useCasesData: UseCaseItem[] = [
       ],
       assets: [
         "Downloadable technical specification sheets and PDF catalogs with lead gates",
-        "Commercial RFQ submission forms with MOQ (Minimum Order Quantity) fields",
+        "WhatsApp enquiry prompts that clarify MOQ (Minimum Order Quantity)",
         "Factory capability photos, ISO certification badges, and export credentials",
         "Automated WhatsApp inquiry notification directly to senior sales engineers"
       ]
@@ -319,7 +319,7 @@ export const useCasesData: UseCaseItem[] = [
     faqs: [
       {
         question: "How do you prevent retail consumers from submitting small retail orders on our B2B site?",
-        answer: "We configure mandatory Minimum Order Quantity (MOQ) fields on all inquiry forms, include commercial wholesale terms in ad copy headlines, and aggressively negative-match retail search queries (e.g. 'single piece', 'buy online', 'retail price')."
+        answer: "We can state commercial wholesale terms, including MOQ, in campaign copy and WhatsApp enquiry prompts, while filtering retail-intent search terms where appropriate."
       },
       {
         question: "Can you target international buyers for export-oriented manufacturers?",
@@ -387,7 +387,7 @@ export const useCasesData: UseCaseItem[] = [
     typicalGoal: "Deliver verified site-visit bookings and high-ticket investor inquiries directly to sales teams.",
     whatWeSetUp: {
       channels: ["Google Search Ads (Location & project intent)", "Meta Lead Gen (with budget qualification)", "WhatsApp Site Visit Scheduler"],
-      assets: ["Project landing page with floor plans", "Interactive virtual tour integration", "Automated CRM lead routing"]
+      assets: ["Project landing page with floor plans", "Interactive virtual tour integration", "WhatsApp enquiry path"]
     },
     examplePlan: {
       budgetRange: "₹30,000 - ₹1,00,000/month",
@@ -404,7 +404,7 @@ export const useCasesData: UseCaseItem[] = [
     faqs: [
       {
         question: "How do you filter buyers who can afford luxury property?",
-        answer: "We include explicit starting prices in ad creatives and require budget bracket selection in lead forms, eliminating unqualified clicks before they submit."
+        answer: "We can make pricing clear in campaign messaging and route interested people to a direct WhatsApp conversation, where scope and budget can be discussed."
       }
     ],
     relatedSolutions: [{ title: "I run ads but get low-quality leads", href: "/solutions/ads-not-generating-leads" }],

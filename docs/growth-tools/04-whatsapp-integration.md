@@ -1,0 +1,7 @@
+# WhatsApp handoff and analytics
+
+The handoff reuses `buildWhatsAppUrl` in `src/lib/whatsapp.ts`, which encodes the full message for the existing `https://wa.me/919161881100` destination. The user sees a message preview and must choose the link to open WhatsApp; no message is sent automatically and no CRM or lead endpoint is called.
+
+Website Cost Calculator includes the selected website type, page count, non-sensitive scope requirements, and estimated range because the requested quotation flow specifically asks for those details. The other tools start with a relevant request for guidance and do not include entered financial values. Their optional “Include my calculated result” checkbox is off by default and, when selected, includes only the featured calculated result—not raw inputs. The checkbox is an explicit opt-in before opening the prefilled message.
+
+Analytics goes through `trackToolEvent` and `trackWhatsAppClick` in `src/lib/tracking.ts`. Events are `tool_view`, `tool_start`, `tool_complete`, `tool_reset`, `tool_result_copy`, `tool_print`, `tool_whatsapp_click`, and `related_tool_click`. Analytics parameters are restricted to a tool slug, page path, and CTA location. No inputs, monetary amounts, results, copied text, or message contents are sent. A WhatsApp click indicates an outbound click only, not a sent or qualified enquiry. GTM receipt/configuration still requires external verification.

@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, User, ArrowRight, BookOpen } from "lucide-react";
 import { blogPosts } from "@/lib/blog-data";
 import { JsonLd, article, breadcrumbs } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({
@@ -199,16 +200,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               Ready to grow your business?
             </h3>
             <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-              Nexudyam helps small businesses across India build their brand and get found online — starting at just ₹4,999/month.
+              Explore monthly packages for websites, advertising, branding and local search support.
             </p>
-            <a
-              href="https://wa.me/919161881100"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center bg-foreground text-white px-8 py-3 rounded-full font-bold hover:bg-brand-dark transition-colors"
-            >
-              Get a Free Audit →
-            </a>
+            <WhatsAppButton text="Get a Free Audit" eventType="audit" buttonLocation="article_footer" customMessage={`Hi Nexudyam, I read “${post.title}” and would like to discuss a free audit for my business. Please share a suitable time.`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-foreground px-8 py-3 font-bold text-background transition-colors hover:bg-brand-dark" />
           </div>
         </div>
       </article>

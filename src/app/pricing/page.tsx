@@ -2,6 +2,7 @@ import { PricingCard } from "@/components/ui/PricingCard";
 import { Accordion } from "@/components/ui/Accordion";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
+import { PRICING_PACKAGES } from "@/lib/constants";
 
 export const metadata = pageMetadata({
   title: "Digital Marketing Packages for Indian MSMEs | Nexudyam",
@@ -16,11 +17,11 @@ const faqData = [
   },
   {
     question: "How much does Nexudyam charge?",
-    answer: "Our packages start at ₹4,999 per month for the Launch plan, which includes brand identity design, Google Business Profile setup, and 8 AI-powered social posts. Our most popular Grow plan is ₹9,999/month and includes a custom 5-page website and Meta/Google Ads setup."
+    answer: `Our packages start at ${PRICING_PACKAGES.Launch.displayPrice}/month for the Launch plan, which includes brand identity design, Google Business Profile setup, and 8 social posts. Grow is ${PRICING_PACKAGES.Grow.displayPrice}/month and includes a custom 5-page website and Meta/Google Ads setup.`
   },
   {
     question: "Are there any hidden costs?",
-    answer: "No. The pricing listed is exactly what you pay Nexudyam. For ads management, the ad spend (budget paid directly to Google/Facebook) is separate and decided by you, starting as low as ₹2,000."
+    answer: "The monthly package price is Nexudyam's service fee. Any advertising spend is paid separately to Google or Meta; the amount is agreed based on your market and campaign objectives before launch."
   }
 ];
 
@@ -66,25 +67,23 @@ export default function PricingPage() {
               Affordable Digital Marketing Packages for Startups &amp; MSMEs
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              We offer simple monthly pricing packages designed for real business growth. No hidden fees or corporate jargon — just real results for Indian MSMEs.
+              Choose a monthly service package for your business stage. Advertising spend, when applicable, is paid separately to the platform.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-24">
             <PricingCard 
               name="Launch"
-              price="₹4,999"
               target="Idea-stage businesses"
               features={[
                 "Brand identity (logo + palette + guide)",
                 "Google Business Profile setup",
                 "8 AI-powered social posts/month",
-                "WhatsApp support (4-hour response)"
+                "WhatsApp support"
               ]}
             />
             <PricingCard 
               name="Grow"
-              price="₹9,999"
               target="Growing brands"
               isPopular={true}
               features={[
@@ -97,14 +96,13 @@ export default function PricingPage() {
             />
             <PricingCard 
               name="Scale"
-              price="₹18,999"
               target="Established businesses"
               features={[
                 "Everything in Grow, plus:",
                 "Full ads management",
                 "Event promotion (1/month)",
                 "Shopify / E-com store setup",
-                "Priority support (4-hour response)" // {{TODO: confirm}}
+                "Priority support"
               ]}
             />
           </div>

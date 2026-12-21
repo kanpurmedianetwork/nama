@@ -1,4 +1,4 @@
-/** Pushes analytics events into Google Tag Manager's data layer. */
+/** Pushes non-personal analytics events into Google Tag Manager's data layer. */
 
 declare global {
   interface Window {
@@ -6,69 +6,69 @@ declare global {
   }
 }
 
+export type WhatsAppEventType = "general" | "service" | "pricing" | "audit" | "tool";
+
+const WHATSAPP_EVENT_NAMES: Record<WhatsAppEventType, string> = {
+  general: "whatsapp_click",
+  service: "service_whatsapp_click",
+  pricing: "pricing_whatsapp_click",
+  audit: "audit_whatsapp_click",
+  tool: "tool_whatsapp_click",
+};
+
+export type ToolEventName = "tool_view" | "tool_start" | "tool_complete" | "tool_reset" | "tool_result_copy" | "tool_print" | "related_tool_click";
+
+export function trackToolEvent(event: ToolEventName, toolSlug: string) {
+  pushDataLayerEvent(event, { tool_name: toolSlug, page_path: typeof window !== "undefined" ? window.location.pathname : "" });
+}
+
 export function pushDataLayerEvent(event: string, params: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;
-
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event,
-    ...params,
-  });
-
+  window.dataLayer.push({ event, ...params });
 }
 
-export function trackWhatsAppClick(customParams: Record<string, unknown> = {}) {
-  const pagePath = typeof window !== "undefined" ? window.location.pathname : "";
-  const pageTitle = typeof document !== "undefined" ? document.title : "";
+export function trackWhatsAppClick(options: {
+  eventType?: WhatsAppEventType;
+  serviceName?: string;
+  packageName?: string;
+  buttonLocation?: string;
+} = {}) {
+  const eventType = options.eventType ?? "general";
+  const params: Record<string, unknown> = {
+    page_path: typeof window !== "undefined" ? window.location.pathname : "",
+    button_location: options.buttonLocation ?? "unspecified",
+    traffic_source: getTrafficSource(),
+  };
+  if (options.serviceName) params.service_name = options.serviceName;
+  if (options.packageName) params.package_name = options.packageName;
+  pushDataLayerEvent(WHATSAPP_EVENT_NAMES[eventType], params);
+}
 
-  pushDataLayerEvent("whatsapp_click", {
-    page_path: pagePath,
-    page_title: pageTitle,
-    ...customParams,
+export function trackPackageSelected(packageName: string) {
+  pushDataLayerEvent("select_package", {
+    package_name: packageName,
+    page_path: typeof window !== "undefined" ? window.location.pathname : "",
+    button_location: "pricing_card",
+    traffic_source: getTrafficSource(),
   });
 }
 
-export function trackPhoneClick(phoneNumber = "+91-9161881100") {
-  const pagePath = typeof window !== "undefined" ? window.location.pathname : "";
-
+export function trackPhoneClick() {
   pushDataLayerEvent("phone_click", {
-    page_path: pagePath,
-    phone_number: phoneNumber,
+    page_path: typeof window !== "undefined" ? window.location.pathname : "",
+    button_location: "phone_link",
   });
 }
 
-export function trackFormSubmit(businessType: string, mainGoal: string, monthlyBudget?: string) {
-  const pagePath = typeof window !== "undefined" ? window.location.pathname : "";
-
-  pushDataLayerEvent("form_submit", {
-    page_path: pagePath,
-    business_type: businessType,
-    main_goal: mainGoal,
-    monthly_budget: monthlyBudget || "not_specified",
-  });
-}
-
-/**
- * Builds prefilled WhatsApp URL with page context & UTM parameters
- * e.g. "Hi, I'm interested in [page title] (Page: /solutions/ads-not-generating-leads | utm_source=google)"
- */
-export function getPrefilledWhatsAppUrl(customGreeting?: string): string {
-  if (typeof window === "undefined") {
-    return "https://wa.me/919161881100";
+function getTrafficSource(): string {
+  if (typeof window === "undefined") return "direct";
+  const source = new URLSearchParams(window.location.search).get("utm_source");
+  if (source) return source.replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 80) || "direct";
+  if (!document.referrer) return "direct";
+  try {
+    return new URL(document.referrer).hostname.slice(0, 100) || "referral";
+  } catch {
+    return "referral";
   }
-
-  const path = window.location.pathname;
-  const title = document.title.split("|")[0].trim() || "Lead Generation Marketing";
-  const searchParams = new URLSearchParams(window.location.search);
-  
-  const utmParts: string[] = [];
-  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach((key) => {
-    const val = searchParams.get(key);
-    if (val) utmParts.push(`${key}=${val}`);
-  });
-
-  const utmString = utmParts.length > 0 ? ` [Ref: ${utmParts.join(", ")}]` : "";
-  const greeting = customGreeting || `Hi Nexudyam, I'm interested in ${title} (Page: ${path}${utmString}). I'd like to get a free 5-point lead audit.`;
-
-  return `https://wa.me/919161881100?text=${encodeURIComponent(greeting)}`;
 }

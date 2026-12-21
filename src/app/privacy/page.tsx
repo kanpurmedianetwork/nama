@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
       <div className="container mx-auto px-6 max-w-3xl">
         <div className="mb-16">
           <p className="font-mono text-sm text-subtle-foreground uppercase tracking-wider mb-4">
-            Last updated: May 16, 2026
+            Last updated: December 21, 2026
           </p>
           <h1 className="font-display text-4xl md:text-5xl font-bold mb-6">
             Privacy Policy
@@ -47,12 +47,11 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground mb-4">1. Information We Collect</h2>
             <p className="mb-4">
-              Nexudyam, headquartered in Kanpur, Uttar Pradesh, India, collects the following types of information when you use our website or services:
+              Nexudyam, headquartered in Kanpur, Uttar Pradesh, India, may receive information you choose to share directly with us. Website enquiry selections are held in page state and placed into a WhatsApp draft only when you choose to open it; this website does not submit or store those selections.
             </p>
             <ul className="space-y-3 ml-6">
-              <li className="flex items-start"><span className="text-foreground mr-3 font-bold">•</span><span><strong className="text-foreground">Personal Information:</strong> Name, email address, phone number, and business details provided through our contact form or WhatsApp communication.</span></li>
-              <li className="flex items-start"><span className="text-foreground mr-3 font-bold">•</span><span><strong className="text-foreground">Usage Data:</strong> Pages visited, time spent on pages, browser type, device type, and IP address collected through Google Analytics 4.</span></li>
-              <li className="flex items-start"><span className="text-foreground mr-3 font-bold">•</span><span><strong className="text-foreground">Cookies:</strong> We use essential and analytics cookies to improve your experience and understand how our website is used.</span></li>
+              <li className="flex items-start"><span className="text-foreground mr-3 font-bold">•</span><span><strong className="text-foreground">WhatsApp communication:</strong> If you choose to open WhatsApp and send a message, the information in that message is handled by WhatsApp/Meta and by Nexudyam after receipt. The website does not transmit selections before you choose to continue.</span></li>
+              <li className="flex items-start"><span className="text-foreground mr-3 font-bold">•</span><span><strong className="text-foreground">Website analytics:</strong> Google Tag Manager is loaded for analytics configuration. Website events include page paths, CTA categories, service/package labels and traffic-source categories; they do not include WhatsApp message text or visitor contact details. The GTM container may set cookies or load tags according to its configuration.</span></li>
             </ul>
           </section>
 
@@ -71,27 +70,21 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground mb-4">3. Information Sharing</h2>
             <p>
-              Nexudyam does not sell, trade, or rent your personal information to third parties. We may share your data only with trusted service providers who assist us in operating our website and delivering services (e.g., Google Analytics, Tally.so for forms, Meta for advertising), and only to the extent necessary. All third-party providers are bound by their own privacy policies.
+              Nexudyam does not sell your personal information. When you choose to open WhatsApp, Meta processes the message under WhatsApp&apos;s privacy terms. Analytics tags, if enabled in the Google Tag Manager container, may send the non-personal event fields described above to their configured providers.
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground mb-4">4. Data Security</h2>
             <p>
-              We implement industry-standard security measures to protect your personal information from unauthorized access, alteration, disclosure, or destruction. Our website is served over HTTPS, and we use secure third-party services for data collection and storage. However, no method of transmission over the internet is 100% secure.
+              This website does not maintain a lead database or store enquiry selections. Website delivery uses HTTPS. Information you choose to send through WhatsApp is subject to the security and privacy practices of that service; no method of transmission over the internet is completely secure.
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground mb-4">5. Third-Party Services</h2>
-            <p className="mb-4">Our website integrates with the following third-party services:</p>
-            <ul className="space-y-3 ml-6">
-              <li className="flex items-start"><span className="text-foreground mr-3 font-bold">•</span><strong className="text-foreground">Google Analytics 4</strong> — for website traffic analysis</li>
-              <li className="flex items-start"><span className="text-foreground mr-3 font-bold">•</span><strong className="text-foreground">Tally.so</strong> — for contact form submissions</li>
-              <li className="flex items-start"><span className="text-foreground mr-3 font-bold">•</span><strong className="text-foreground">WhatsApp (Meta)</strong> — for direct client communication</li>
-              <li className="flex items-start"><span className="text-foreground mr-3 font-bold">•</span><strong className="text-foreground">Google Maps</strong> — for location display</li>
-            </ul>
-            <p className="mt-4">Each service operates under its own privacy policy, and we encourage you to review them.</p>
+            <p className="mb-4">The site loads Google Tag Manager, which can be configured to send analytics events to connected providers. The active GTM tags and consent settings are managed outside this codebase and should be reviewed by the site owner. WhatsApp opens only after you choose a WhatsApp link; the service is operated by Meta.</p>
+            <p>Review the privacy information of any third-party service before sharing information with it.</p>
           </section>
 
           <section>
@@ -108,14 +101,14 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground mb-4">7. Data Retention</h2>
             <p>
-              We retain your personal information only for as long as necessary to fulfill the purposes outlined in this policy, or as required by law. Contact form submissions and client communications are retained for the duration of our business relationship and for a reasonable period thereafter.
+              This website does not retain enquiry form submissions or requirement-builder selections. If you choose to send a WhatsApp message, any retention after receipt is handled according to Nexudyam&apos;s business practices and applicable law; please contact us for a request concerning information you have shared.
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground mb-4">8. Changes to This Policy</h2>
             <p>
-              Nexudyam reserves the right to update this Privacy Policy at any time. Changes will be posted on this page with a revised "Last updated" date. We encourage you to review this policy periodically.
+              Nexudyam reserves the right to update this Privacy Policy at any time. Changes will be posted on this page with a revised &quot;Last updated&quot; date. We encourage you to review this policy periodically.
             </p>
           </section>
 

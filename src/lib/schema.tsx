@@ -1,7 +1,7 @@
 import React from "react";
 
 export interface JsonLdProps {
-  data: Record<string, any>;
+  data: Record<string, unknown>;
 }
 
 export function JsonLd({ data }: JsonLdProps) {
@@ -48,11 +48,6 @@ export const website = {
   "@type": "WebSite",
   name: "Nexudyam",
   url: "https://www.nexudyam.in",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: "https://www.nexudyam.in/blog?q={search_term_string}",
-    "query-input": "required name=search_term_string",
-  },
 };
 
 export function faqPage(faqs: { question: string; answer: string }[]) {
@@ -68,6 +63,11 @@ export function faqPage(faqs: { question: string; answer: string }[]) {
       },
     })),
   };
+}
+
+function toIsoDate(value: string): string {
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? value : parsed.toISOString();
 }
 
 export function article({
@@ -93,8 +93,8 @@ export function article({
     headline: title,
     description: description,
     image: imageUrl,
-    datePublished: datePublished,
-    dateModified: dateModified,
+    datePublished: toIsoDate(datePublished),
+    dateModified: toIsoDate(dateModified),
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": url,
@@ -143,7 +143,7 @@ export function serviceSchema({
   price?: string | number;
   priceCurrency?: string;
 }) {
-  const schema: Record<string, any> = {
+  const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Service",
     name,
@@ -158,10 +158,16 @@ export function serviceSchema({
     areaServed: "IN",
   };
 
-  if (price) {
+  const exactPrice = typeof price === "number"
+    ? price.toString()
+    : typeof price === "string" && /^[₹\s]*[\d,]+$/.test(price.trim())
+      ? price.replace(/[^0-9]/g, "")
+      : undefined;
+
+  if (exactPrice) {
     schema.offers = {
       "@type": "Offer",
-      price: typeof price === "number" ? price.toString() : price.replace(/[^0-9]/g, ""),
+      price: exactPrice,
       priceCurrency,
     };
   }

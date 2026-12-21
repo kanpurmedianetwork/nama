@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle2, Clock, IndianRupee, ArrowRight, MapPin, Star, ExternalLink } from "lucide-react";
+import { CheckCircle2, Clock, IndianRupee, ExternalLink } from "lucide-react";
 import { Accordion } from "@/components/ui/Accordion";
 import { JsonLd, breadcrumbs, serviceSchema, faqPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
-import { WHATSAPP_URL } from "@/lib/constants";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 export const metadata = pageMetadata({
   title: "Google Business Profile & Local SEO Services | Nexudyam",
@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     question: "How long does it take for a profile to appear on Google Maps?",
-    answer: "Once verified by Google, listings typically appear publicly within 24 to 72 hours.",
+    answer: "Google controls verification and publication timing. Once a profile is approved, its visibility can vary by location and account status."
   },
   {
     question: "Can you remove negative reviews?",
@@ -104,16 +104,7 @@ export default function GoogleBusinessProfilePage() {
 
           {/* Google Reviews Trust Banner */}
           <div className="mb-16 p-6 bg-white border border-border rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-            <div className="flex items-center gap-3">
-              <div className="flex text-amber-400 gap-0.5">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={18} fill="currentColor" />
-                ))}
-              </div>
-              <span className="font-bold text-foreground text-sm">
-                5.0 ★ Google Rating based on verified reviews
-              </span>
-            </div>
+            <p className="font-bold text-foreground text-sm">Read customer reviews on Google Maps</p>
             <a
               href="https://share.google/B15NK2QgaMEn9hpoX"
               target="_blank"
@@ -130,7 +121,7 @@ export default function GoogleBusinessProfilePage() {
             <div className="relative h-[320px] md:h-[440px] w-full">
               <Image
                 src="/services/google-business-profile.jpg"
-                alt="Google Maps Local 3-Pack SEO & Verified Profile Ranking Showcase"
+                alt="Illustrative Google Business Profile and local search mockup"
                 fill
                 priority
                 className="object-cover object-center grayscale contrast-110 group-hover:scale-102 transition-all duration-700"
@@ -140,7 +131,7 @@ export default function GoogleBusinessProfilePage() {
               <div className="absolute bottom-6 left-6 right-6 p-6 backdrop-blur-md bg-black/60 border border-white/10 rounded-xl">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                  <span className="text-xs uppercase tracking-wider font-mono text-neutral-300 font-semibold">Local 3-Pack Dominance</span>
+                  <span className="text-xs uppercase tracking-wider font-mono text-neutral-300 font-semibold">Illustrative local search mockup</span>
                 </div>
                 <p className="font-display font-bold text-lg md:text-xl text-white">Google Maps Multi-City Citation &amp; Review Architecture</p>
                 <p className="text-xs md:text-sm text-neutral-300 mt-1">
@@ -209,14 +200,7 @@ export default function GoogleBusinessProfilePage() {
             <p className="text-white/80 max-w-xl mx-auto mb-8 text-base">
               Start capturing local phone calls and foot traffic from customers searching across your service areas.
             </p>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white text-brand px-8 py-4 rounded-full font-bold hover:bg-accent transition-colors"
-            >
-              Verify Your Profile on WhatsApp <ArrowRight size={18} />
-            </a>
+            <WhatsAppButton text="Discuss Local SEO" serviceKey="local-seo" eventType="service" buttonLocation="service_page_cta" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-8 py-4 font-bold text-brand transition-colors hover:bg-accent" />
           </div>
         </div>
       </div>

@@ -4,19 +4,16 @@ import {
   ArrowRight, 
   CheckCircle2, 
   AlertTriangle, 
-  HelpCircle, 
-  Tag, 
   Layers, 
   Users, 
   ChevronRight,
-  Sparkles
 } from "lucide-react";
 import { solutionsData } from "@/lib/solutions-data";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqPage, breadcrumbs, serviceSchema } from "@/lib/schema";
 import { Accordion } from "@/components/ui/Accordion";
-import { LeadForm } from "@/components/ui/LeadForm";
+import { WhatsAppRequirementBuilder } from "@/components/ui/WhatsAppRequirementBuilder";
 import { HERO_CTA_TEXT } from "@/lib/constants";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
@@ -92,14 +89,15 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
             {solution.heroSub}
           </p>
 
-          {/* Customer Words Quote Card */}
+          {/* Illustrative business scenario */}
           <div className="bg-surface border-l-4 border-amber-500 rounded-r-2xl p-6 sm:p-8 text-left max-w-2xl mx-auto shadow-2xs mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 block mb-2">
-              The Problem in the Founder&apos;s Words:
+              Illustrative business scenario
             </span>
-            <p className="text-neutral-800 text-base sm:text-lg italic font-normal leading-relaxed">
-              &ldquo;{solution.customerQuote}&rdquo;
+            <p className="text-neutral-800 text-base sm:text-lg font-normal leading-relaxed">
+              {solution.scenarioDescription}
             </p>
+            <p className="mt-3 text-xs text-neutral-500">Example scenario, not a customer testimonial.</p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -313,10 +311,10 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
               Ready to Fix This Bottleneck in Your Business?
             </h2>
             <p className="text-neutral-600 text-sm md:text-base leading-relaxed">
-              Submit the form below or WhatsApp us. Our team will audit your current setup and provide a free 5-point action plan within 24 hours.
+              Choose any optional project details below and continue directly to WhatsApp. Nothing is submitted or stored on this site.
             </p>
           </div>
-          <LeadForm />
+          <WhatsAppRequirementBuilder defaultService="custom" />
         </div>
       </section>
     </>

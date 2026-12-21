@@ -76,10 +76,10 @@ export default function TermsPage() {
           <section>
             <h2 className="font-display text-2xl font-bold text-foreground mb-4">4. Payment Terms</h2>
             <p className="mb-4">
-              All service packages are billed monthly unless otherwise agreed in writing. Payments are due at the beginning of each billing cycle. Ad spend budgets (for Meta Ads, Google Ads) are separate from Nexudyam's service fees and are paid directly to the respective advertising platforms.
+              All service packages are billed monthly unless otherwise agreed in writing. Payments are due at the beginning of each billing cycle. Ad spend budgets (for Meta Ads, Google Ads) are separate from Nexudyam&apos;s service fees and are paid directly to the respective advertising platforms.
             </p>
             <p>
-              In case of non-payment, Nexudyam reserves the right to pause or terminate services after providing written notice. Refunds are handled on a case-by-case basis at Nexudyam's discretion.
+              In case of non-payment, Nexudyam reserves the right to pause or terminate services after providing written notice. Refunds are handled on a case-by-case basis at Nexudyam&apos;s discretion.
             </p>
           </section>
 

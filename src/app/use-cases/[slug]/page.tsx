@@ -16,7 +16,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqPage, breadcrumbs, serviceSchema } from "@/lib/schema";
 import { Accordion } from "@/components/ui/Accordion";
-import { LeadForm } from "@/components/ui/LeadForm";
+import { WhatsAppRequirementBuilder } from "@/components/ui/WhatsAppRequirementBuilder";
 import { HERO_CTA_TEXT } from "@/lib/constants";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { UseCaseMockup } from "@/components/ui/UseCaseMockup";
@@ -94,7 +94,7 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <WhatsAppButton text={HERO_CTA_TEXT} />
+            <WhatsAppButton text={HERO_CTA_TEXT} serviceKey="custom" serviceName={useCase.industry} eventType="service" buttonLocation="use_case_hero" customMessage={`Hi Nexudyam, I am exploring digital marketing options for my ${useCase.industry} business. Please share a relevant plan and next steps.`} />
             <Link
               href="#plan"
               className="inline-flex items-center justify-center border border-neutral-300 text-foreground bg-white px-8 py-4 rounded-full text-base font-bold hover:bg-neutral-50 transition-all shadow-xs"
@@ -355,10 +355,10 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
               Ready to Accelerate Growth for Your {useCase.industry} Business?
             </h2>
             <p className="text-neutral-600 text-sm md:text-base leading-relaxed">
-              Submit your inquiry below or connect via WhatsApp. We will analyze your search rankings, ad setup, and conversion flow, providing an actionable roadmap within 24 hours.
+              Choose any optional project details below and continue directly to WhatsApp. Nothing is submitted or stored on this site.
             </p>
           </div>
-          <LeadForm />
+          <WhatsAppRequirementBuilder defaultService="custom" />
         </div>
       </section>
     </>

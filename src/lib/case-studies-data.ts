@@ -30,7 +30,7 @@ export const caseStudiesData: CaseStudyItem[] = [
     approach: [
       "Audited search query intent and deployed negative keyword lists to stop budget waste.",
       "Redesigned the mobile landing experience with direct WhatsApp lead routing.",
-      "Introduced mandatory qualification filters on lead forms to eliminate non-serious submissions."
+      "Illustrative draft: introduced optional qualification steps before a direct enquiry conversation."
     ],
     results: [
       {

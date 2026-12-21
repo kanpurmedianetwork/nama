@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, MapPin, Phone, Mail } from "lucide-react";
-import { trackPhoneClick, trackWhatsAppClick, getPrefilledWhatsAppUrl } from "@/lib/tracking";
+import { MapPin, Phone, Mail } from "lucide-react";
+import { trackPhoneClick } from "@/lib/tracking";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 export function Footer() {
   return (
-    <footer className="bg-surface border-t border-border pt-20 pb-10">
+    <footer className="bg-surface border-t border-border pt-20 pb-28 md:pb-10">
       <div className="container mx-auto px-6 max-w-7xl">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           <div className="md:col-span-1">
@@ -46,6 +47,7 @@ export function Footer() {
             <ul className="flex flex-col gap-3">
               <li><Link href="/about" className="text-sm text-muted-foreground hover:text-brand">About Us</Link></li>
               <li><Link href="/pricing" className="text-sm text-muted-foreground hover:text-brand">Pricing</Link></li>
+              <li><Link href="/tools" className="text-sm text-muted-foreground hover:text-brand">Free Business Tools</Link></li>
               <li><Link href="/blog" className="text-sm text-muted-foreground hover:text-brand">Blog</Link></li>
               <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-brand">Contact</Link></li>
             </ul>
@@ -62,7 +64,7 @@ export function Footer() {
                 <Phone size={18} className="text-brand shrink-0" />
                 <a 
                   href="tel:+919161881100" 
-                  onClick={() => trackPhoneClick("+919161881100")} 
+                  onClick={() => trackPhoneClick()}
                   className="text-sm text-muted-foreground hover:text-foreground"
                 >
                   +91-9161881100
@@ -86,21 +88,15 @@ export function Footer() {
             One Call. One Partner. Everything Your Business Needs to Grow.
           </h2>
           <p className="text-white/90 max-w-2xl mx-auto mb-8 text-lg">
-            Stop losing customers to businesses with better online presence. Start with a free 5-point lead audit — we'll show you exactly what's missing and how to fix it.
+            Start a free, no-obligation conversation about your website, advertising or search visibility.
           </p>
-          <a
-            href="https://wa.me/919161881100"
-            onClick={(e) => {
-              trackWhatsAppClick({ source: "footer_cta" });
-              e.currentTarget.href = getPrefilledWhatsAppUrl("Hi Nexudyam, I'd like to get a free 5-point lead audit for my business.");
-            }}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-white text-brand px-8 py-4 rounded-full font-bold hover:bg-accent transition-colors"
-          >
-            Talk to Us on WhatsApp
-            <ArrowRight size={20} />
-          </a>
+          <WhatsAppButton
+            text="Talk to Us on WhatsApp"
+            eventType="audit"
+            buttonLocation="footer_audit_cta"
+            customMessage="Hi Nexudyam, I would like to discuss a free audit of my website and marketing. Please share a suitable time for a no-obligation consultation."
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-8 py-4 font-bold text-brand transition-colors hover:bg-accent"
+          />
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-border gap-4">

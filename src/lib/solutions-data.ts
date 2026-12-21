@@ -17,7 +17,7 @@ export interface SolutionStep {
 export interface SolutionItem {
   slug: string;
   problemTitle: string;
-  customerQuote: string;
+  scenarioDescription: string;
   metaTitle: string;
   metaDescription: string;
   h1: string;
@@ -36,11 +36,11 @@ export const solutionsData: SolutionItem[] = [
   {
     slug: "ads-not-generating-leads",
     problemTitle: "I run ads but get low-quality leads",
-    customerQuote: "We spend money every month on Facebook and Google ads, but we mostly get irrelevant clicks, wrong numbers, students, or inquiries from people who cannot afford our services.",
+    scenarioDescription: "We spend money every month on Facebook and Google ads, but we mostly get irrelevant clicks, wrong numbers, students, or inquiries from people who cannot afford our services.",
     metaTitle: "Fix Low-Quality Ad Leads | Meta & Google Ads Fix | Nexudyam",
     metaDescription: "Stop wasting ad spend on wrong clicks and tire-kickers. Nexudyam fixes your targeting, ad creative, and qualification funnels to bring high-intent buyer leads.",
     h1: "Stop Wasting Ad Spend on Unqualified Leads",
-    heroSub: "We overhaul targeting parameters, replace generic lead forms with multi-step qualification filters, and align your messaging to attract paying customers rather than bargain hunters.",
+    heroSub: "We review targeting, campaign messaging and WhatsApp handoff paths to help you attract inquiries that are a better fit for your business.",
     whyItHappens: [
       {
         title: "Broad Algorithmic Targeting Without Intent Signals",
@@ -88,15 +88,15 @@ export const solutionsData: SolutionItem[] = [
     faqs: [
       {
         question: "Why do Meta ads produce so many fake or non-responsive leads?",
-        answer: "Meta lead forms use native autofill, which lets users submit outdated phone numbers in one accidental click without friction. By switching to high-intent web landing pages or adding custom qualification screening questions, we filter out accidental submissions and ensure only motivated prospects contact you."
+        answer: "Low-intent enquiries can come from broad targeting, unclear campaign messages or unqualified traffic. Review the audience, offer and destination together, and discuss whether a direct WhatsApp flow suits your sales process."
       },
       {
         question: "What minimum ad budget is recommended to fix lead quality?",
-        answer: "We recommend starting with a minimum monthly ad spend of ₹10,000 to ₹15,000 paid directly to Meta or Google, alongside our management fee. This allows ad platform algorithms sufficient daily data to optimize toward qualified conversions rather than burning budget on cheap impressions."
+        answer: "Advertising spend is paid directly to Google or Meta and is separate from the agency fee. The right test budget depends on your market, audience size and campaign objective; discuss a suitable amount with the team before launch."
       },
       {
         question: "How quickly can we see improvements in lead quality?",
-        answer: "Most businesses see a noticeable improvement in lead quality within 7 to 14 days of launching restructured campaigns. Once qualification filters and intent-driven creatives go live, irrelevant inquiries drop immediately while sales conversations become more productive."
+        answer: "Campaign outcomes depend on the audience, offer, market and execution. Review lead quality over an agreed measurement period and adjust targeting or messaging based on the results."
       },
       {
         question: "Do you guarantee a specific cost per lead (CPL)?",
@@ -116,7 +116,7 @@ export const solutionsData: SolutionItem[] = [
   {
     slug: "website-not-converting",
     problemTitle: "My website looks fine but doesn't convert",
-    customerQuote: "We invested in a clean website and we get daily visitors from social media and search, but nobody fills out the contact form or messages us on WhatsApp.",
+    scenarioDescription: "We invested in a clean website and we get daily visitors from social media and search, but nobody fills out the contact form or messages us on WhatsApp.",
     metaTitle: "Fix Non-Converting Website | Conversion Rate Optimization | Nexudyam",
     metaDescription: "Does your website get visitors but zero inquiries? Nexudyam transforms passive brochure sites into high-converting sales assets with clear messaging and frictionless CTAs.",
     h1: "Turn Website Traffic into Inbound WhatsApp Leads & Phone Calls",
@@ -128,18 +128,18 @@ export const solutionsData: SolutionItem[] = [
       },
       {
         title: "Hidden or Cumbersome Contact Points",
-        description: "Forcing mobile visitors to navigate to a generic contact page with 8 form fields creates instant drop-off when they prefer a direct WhatsApp chat."
+        description: "Sending mobile visitors through a long contact journey can add friction when they prefer to start a direct WhatsApp conversation."
       },
       {
         title: "Slow Mobile Load Times & Heavy Assets",
-        description: "Every additional second of load time reduces conversions by up to 20%. Cluttered themes and unoptimized images drive mobile users straight back to Google."
+        description: "Heavy assets and slow pages can make a site harder to use on mobile. Measure the current experience and prioritize improvements based on its actual performance."
       }
     ],
     whatWeDo: [
       {
         step: "01",
         title: "Conversion Flow & Friction Audit",
-        description: "We evaluate your mobile layout, scroll behavior, form friction, and bounce rate to pinpoint exactly where potential customers drop off."
+        description: "We review mobile layout, scroll behavior and available analytics to identify potential friction in the enquiry path."
       },
       {
         step: "02",
@@ -168,7 +168,7 @@ export const solutionsData: SolutionItem[] = [
     faqs: [
       {
         question: "Why is our website getting traffic without generating leads?",
-        answer: "Most non-converting websites suffer from unclear value propositions above the fold, slow mobile loading speeds, and friction-heavy contact forms. When mobile visitors cannot immediately identify what you solve or contact you with one click, they leave and contact the next competitor."
+        answer: "A website may lose interested visitors when its offer is unclear, mobile pages are difficult to use or the contact path is hard to find. Make the next step clear and offer a direct WhatsApp conversation where it fits."
       },
       {
         question: "Do we need to scrap our entire website or can it be fixed?",
@@ -176,11 +176,11 @@ export const solutionsData: SolutionItem[] = [
       },
       {
         question: "How important is WhatsApp integration for Indian website visitors?",
-        answer: "Over 80% of Indian internet traffic is mobile, and WhatsApp is the preferred communication channel for prompt inquiries. Providing an instant WhatsApp CTA prefilled with context significantly increases conversion rates compared to static email forms."
+        answer: "WhatsApp can offer a familiar direct-contact path for mobile visitors. A contextual message can make the enquiry clearer, but the right channel and results vary by audience."
       },
       {
         question: "What tracking is installed to measure conversion improvements?",
-        answer: "We configure Google Tag Manager with Google Analytics 4 conversion events for every button click, WhatsApp initiation, phone call tap, and form submission, giving you exact data on which traffic sources generate leads."
+        answer: "Where the existing Google Tag Manager setup supports it, we can track WhatsApp CTA clicks, package selection and page views. A click records an attempt to open WhatsApp; it does not confirm that a message was sent or an enquiry received."
       }
     ],
     relatedServices: [
@@ -196,7 +196,7 @@ export const solutionsData: SolutionItem[] = [
   {
     slug: "not-showing-on-google",
     problemTitle: "I don't show up on Google or Maps",
-    customerQuote: "When people search for our service or shop 'near me', our competitors show up in the top 3 Google Maps results and we are nowhere to be found.",
+    scenarioDescription: "When people search for our service or shop 'near me', our competitors show up in the top 3 Google Maps results and we are nowhere to be found.",
     metaTitle: "Rank on Google Maps & Local Search | Local SEO | Nexudyam",
     metaDescription: "Missing from Google Maps 3-Pack and local search results? Nexudyam optimizes your Google Business Profile and local citations to capture high-intent nearby customers.",
     h1: "Dominate Google Maps & Local Search in Your Target Cities",
@@ -275,7 +275,7 @@ export const solutionsData: SolutionItem[] = [
   {
     slug: "brand-or-product-launch",
     problemTitle: "I'm launching a brand or product",
-    customerQuote: "We are introducing a new product or startup to the market, but we don't have a recognizable brand identity, professional assets, or a structured launch plan to make noise.",
+    scenarioDescription: "We are introducing a new product or startup to the market, but we don't have a recognizable brand identity, professional assets, or a structured launch plan to make noise.",
     metaTitle: "Startup & Brand Launch Marketing | Go-To-Market | Nexudyam",
     metaDescription: "Launching a new brand or product? Nexudyam provides comprehensive visual identity, packaging design, launch websites, and targeted awareness campaigns.",
     h1: "Launch Your New Brand with Professional Polish & Market Traction",
@@ -355,9 +355,9 @@ export const solutionsData: SolutionItem[] = [
   {
     slug: "consistent-content",
     problemTitle: "I can't post consistently",
-    customerQuote: "Between managing orders, employees, and daily operations, we have no time to brainstorm Reel concepts, write captions, or post regularly on Instagram and LinkedIn.",
+    scenarioDescription: "Between managing orders, employees, and daily operations, we have no time to brainstorm Reel concepts, write captions, or post regularly on Instagram and LinkedIn.",
     metaTitle: "Consistent Social Media Marketing & Content | Nexudyam",
-    metaDescription: "Struggling to post consistently on social media? Nexudyam delivers monthly content calendars, Reels scripts, and social graphics in 48 hours. You just approve.",
+    metaDescription: "Struggling to post consistently on social media? Nexudyam can prepare monthly content calendars, Reels scripts and social graphics for your review.",
     h1: "Stay Active & Relevant on Social Media Without Wasting Hours Daily",
     heroSub: "Stop staring at a blank screen wondering what to post. We deliver complete 30-day content calendars, engaging Reels scripts, and professional visuals. You review and approve in 15 minutes.",
     whyItHappens: [
@@ -434,7 +434,7 @@ export const solutionsData: SolutionItem[] = [
   {
     slug: "sell-online-shopify",
     problemTitle: "I want to sell online",
-    customerQuote: "We have proven offline products or an expanding retail catalog, but we need an online store that handles Indian payment gateways, shipping logistics, and converts visitors on mobile.",
+    scenarioDescription: "We have proven offline products or an expanding retail catalog, but we need an online store that handles Indian payment gateways, shipping logistics, and converts visitors on mobile.",
     metaTitle: "Shopify E-Commerce Store Setup & Growth | Nexudyam",
     metaDescription: "Ready to launch an e-commerce brand? Nexudyam builds custom Shopify stores with Razorpay, COD, automated WhatsApp notifications, and mobile checkout optimization.",
     h1: "Launch a High-Converting Shopify E-Commerce Store",
@@ -446,7 +446,7 @@ export const solutionsData: SolutionItem[] = [
       },
       {
         title: "High Cart Abandonment on Mobile Devices",
-        description: "Slow page speeds, confusing multi-step checkouts, and lack of trusted Indian payment options cause up to 75% of shoppers to abandon carts."
+        description: "Slow pages, confusing checkouts and limited payment options can add friction to online shopping. Review store analytics and customer feedback to identify the main issues."
       },
       {
         title: "No Post-Purchase Engagement Systems",
@@ -486,7 +486,7 @@ export const solutionsData: SolutionItem[] = [
     faqs: [
       {
         question: "Why should we build on Shopify rather than marketplaces like Amazon or Flipkart?",
-        answer: "Selling on your own Shopify store gives you full customer data ownership, higher margins without 20-30% marketplace commissions, direct WhatsApp marketing opportunities, and long-term brand equity that marketplaces do not provide."
+        answer: "An independent Shopify store gives a business more control over its storefront and customer experience. Compare platform fees, fulfillment costs and customer-acquisition costs before choosing a sales channel."
       },
       {
         question: "How do you help reduce Cash on Delivery (COD) return-to-origin (RTO) rates?",

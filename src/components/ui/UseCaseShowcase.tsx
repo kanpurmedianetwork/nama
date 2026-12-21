@@ -43,7 +43,7 @@ const allUseCases = [
     industry: "Real Estate",
     icon: Building2,
     badge: "Qualified Buyer Leads",
-    summary: "Verified homebuyer site-visit funnels with RERA project landing pages, budget qualification filters, and automated sales CRM dispatch."
+    summary: "Illustrative homebuyer site-visit workflow with project landing pages and budget qualification steps."
   },
   {
     slug: "restaurants-cafes",
@@ -142,7 +142,7 @@ export function UseCaseShowcase() {
             </div>
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              <span>Zero bloated retainers — fast 48h to 7-day rollout</span>
+              <span>Scope-led service packages with agreed delivery schedules</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />

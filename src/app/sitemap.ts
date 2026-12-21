@@ -1,27 +1,8 @@
 import { MetadataRoute } from "next";
-import { execSync } from "child_process";
 import { blogPosts } from "@/lib/blog-data";
 import { solutionsData } from "@/lib/solutions-data";
 import { useCasesData } from "@/lib/use-cases-data";
 import { publishedCaseStudies } from "@/lib/case-studies-data";
-
-function getFileLastMod(filePath: string): Date {
-  try {
-    const stdout = execSync(`git log -1 --format=%cI -- "${filePath}"`, {
-      encoding: "utf8",
-      stdio: ["pipe", "pipe", "ignore"],
-    }).trim();
-    if (stdout) {
-      const parsed = new Date(stdout);
-      if (!isNaN(parsed.getTime())) {
-        return parsed;
-      }
-    }
-  } catch {
-    // fallback if git is unavailable in runtime
-  }
-  return new Date();
-}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.nexudyam.in";
@@ -40,39 +21,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: "/about", file: "src/app/about/page.tsx" },
     { route: "/contact", file: "src/app/contact/page.tsx" },
     { route: "/blog", file: "src/app/blog/page.tsx" },
+    { route: "/tools", file: "src/app/tools/page.tsx" },
+    ...["website-cost-calculator", "digital-marketing-budget-calculator", "roas-calculator", "ecommerce-profit-calculator", "instagram-engagement-calculator", "lead-generation-calculator", "google-business-profile-audit", "website-seo-checker"].map((slug) => ({ route: `/tools/${slug}`, file: `src/app/tools/${slug}/page.tsx` })),
     { route: "/privacy", file: "src/app/privacy/page.tsx" },
     { route: "/terms", file: "src/app/terms/page.tsx" },
   ];
 
-  const routes: MetadataRoute.Sitemap = staticPages.map(({ route, file }) => ({
+  const routes: MetadataRoute.Sitemap = staticPages.map(({ route }) => ({
     url: `${baseUrl}${route}`,
-    lastModified: getFileLastMod(file),
   }));
-
-  const blogDataLastMod = getFileLastMod("src/lib/blog-data.ts");
-  const solutionsLastMod = getFileLastMod("src/lib/solutions-data.ts");
-  const useCasesLastMod = getFileLastMod("src/lib/use-cases-data.ts");
-  const caseStudiesLastMod = getFileLastMod("src/lib/case-studies-data.ts");
 
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: blogDataLastMod,
+    ...(post.lastUpdated ? { lastModified: new Date(post.lastUpdated) } : {}),
   }));
 
   const solutionRoutes: MetadataRoute.Sitemap = solutionsData.map((solution) => ({
     url: `${baseUrl}/solutions/${solution.slug}`,
-    lastModified: solutionsLastMod,
   }));
 
   const useCaseRoutes: MetadataRoute.Sitemap = useCasesData.map((useCase) => ({
     url: `${baseUrl}/use-cases/${useCase.slug}`,
-    lastModified: useCasesLastMod,
   }));
 
-  // Only published case studies (draft: false) are included
   const caseStudyRoutes: MetadataRoute.Sitemap = publishedCaseStudies.map((cs) => ({
     url: `${baseUrl}/case-studies/${cs.slug}`,
-    lastModified: caseStudiesLastMod,
   }));
 
   return [...routes, ...blogRoutes, ...solutionRoutes, ...useCaseRoutes, ...caseStudyRoutes];

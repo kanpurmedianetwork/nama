@@ -1,9 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { 
-  ArrowRight, 
   ChevronRight, 
-  CheckCircle2, 
   Clock, 
   Wrench, 
   TrendingUp, 
@@ -14,18 +12,17 @@ import { caseStudiesData } from "@/lib/case-studies-data";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbs, article } from "@/lib/schema";
-import { HERO_CTA_TEXT, WHATSAPP_URL } from "@/lib/constants";
-import { LeadForm } from "@/components/ui/LeadForm";
+import { WhatsAppRequirementBuilder } from "@/components/ui/WhatsAppRequirementBuilder";
 
 export async function generateStaticParams() {
-  return caseStudiesData.map((cs) => ({
+  return caseStudiesData.filter((cs) => !cs.draft).map((cs) => ({
     slug: cs.slug,
   }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const cs = caseStudiesData.find((item) => item.slug === slug);
+  const cs = caseStudiesData.find((item) => item.slug === slug && !item.draft);
   if (!cs) return {};
 
   return pageMetadata({
@@ -38,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const cs = caseStudiesData.find((item) => item.slug === slug);
+  const cs = caseStudiesData.find((item) => item.slug === slug && !item.draft);
   if (!cs) notFound();
 
   const breadcrumbData = [
@@ -208,7 +205,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               Connect with our strategy team. We will analyze your search visibility, website conversion, and ad funnel, delivering an actionable 5-point lead roadmap.
             </p>
           </div>
-          <LeadForm />
+          <WhatsAppRequirementBuilder defaultService="custom" />
         </div>
       </section>
     </>

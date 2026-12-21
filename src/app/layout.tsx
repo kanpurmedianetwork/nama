@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Syne, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
+import { PageViewEvents } from "@/components/analytics/PageViewEvents";
 import Script from "next/script";
 import { JsonLd, organization, website } from "@/lib/schema";
 
@@ -27,8 +28,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nexudyam.in"),
-  title: "Nexudyam | Lead Generation for Indian MSMEs",
-  description: "More leads for Indian startups and MSMEs through Meta & Google Ads, fast websites, brand identity and AI-assisted content. Get a free lead audit.",
+  manifest: "/manifest.json",
+  title: "Nexudyam | Digital Growth Services for Indian MSMEs",
+  description: "Website development, advertising, branding, social media and local SEO services for Indian startups and small businesses.",
   alternates: {
     canonical: "/",
   },
@@ -76,13 +78,20 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  themeColor: "#111111",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable} font-sans antialiased scroll-smooth`}>
+    <html lang="en" className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable} bg-background font-sans antialiased scroll-smooth`}>
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
@@ -109,7 +118,8 @@ export default function RootLayout({
         <JsonLd data={organization} />
         <JsonLd data={website} />
         <Navbar />
-        <main className="flex-grow pt-24">
+        <PageViewEvents />
+        <main className="flex-grow pt-24 pb-20 md:pb-0">
           {children}
         </main>
         <Footer />

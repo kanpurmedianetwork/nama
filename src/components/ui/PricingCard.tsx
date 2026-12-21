@@ -2,16 +2,20 @@ import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ShinyText } from "@/components/reactbits/ShinyText";
 import { BorderBeam } from "@/components/reactbits/BorderBeam";
+import { PRICING_PACKAGES } from "@/lib/constants";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+
+type PackageName = keyof typeof PRICING_PACKAGES;
 
 interface PricingCardProps {
-  name: string;
-  price: string;
+  name: PackageName;
   target: string;
   features: string[];
   isPopular?: boolean;
 }
 
-export function PricingCard({ name, price, target, features, isPopular }: PricingCardProps) {
+export function PricingCard({ name, target, features, isPopular }: PricingCardProps) {
+  const selectedPackage = PRICING_PACKAGES[name];
   return (
     <div
       className={cn(
@@ -34,30 +38,29 @@ export function PricingCard({ name, price, target, features, isPopular }: Pricin
       )}
       
       <div className="mb-6">
-        <p className="font-display font-bold text-2xl text-foreground mb-2">{name}</p>
+        <p className="font-display font-bold text-2xl text-foreground mb-2">{selectedPackage.name}</p>
         <p className="text-subtle-foreground text-sm">{target}</p>
       </div>
       
       <div className="mb-8">
         <div className="flex items-baseline gap-1">
-          <span className="font-mono text-3xl font-bold text-foreground">{price}</span>
+          <span className="font-mono text-3xl font-bold text-foreground">{selectedPackage.displayPrice}</span>
           <span className="text-muted-foreground text-sm">/ month</span>
         </div>
       </div>
       
-      <a 
-        href="https://wa.me/919161881100" 
-        target="_blank" 
-        rel="noopener noreferrer"
+      <WhatsAppButton
+        text={`Discuss ${name}`}
+        packageName={name}
+        eventType="pricing"
+        buttonLocation="pricing_card"
         className={cn(
-          "w-full block text-center py-3 rounded-lg font-bold mb-8 transition-colors relative z-10",
-          isPopular 
-            ? "bg-brand text-white hover:bg-brand-dark shadow-md hover:shadow-lg" 
-            : "bg-surface text-foreground border border-border hover:bg-border/50"
+          "relative z-10 mb-8 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg py-3 text-center font-bold transition-colors",
+          isPopular
+            ? "bg-brand text-white shadow-md hover:bg-brand-dark hover:shadow-lg"
+            : "border border-border bg-surface text-foreground hover:bg-border/50"
         )}
-      >
-        Get Started with {name}
-      </a>
+      />
       
       <div className="flex-grow">
         <ul className="space-y-4">

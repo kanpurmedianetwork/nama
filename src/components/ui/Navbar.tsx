@@ -19,7 +19,8 @@ import {
   Search
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { trackPhoneClick, trackWhatsAppClick, getPrefilledWhatsAppUrl } from "@/lib/tracking";
+import { trackPhoneClick, trackWhatsAppClick } from "@/lib/tracking";
+import { buildWhatsAppUrl, getWhatsAppServiceForPath, getWhatsAppServiceName } from "@/lib/whatsapp";
 
 // Core services displayed in Column 1
 const coreServices = [
@@ -93,6 +94,7 @@ const coreSolutions = [
 const centerNavLinks = [
   { name: "Use Cases", href: "/use-cases/clinics-doctors" },
   { name: "Pricing", href: "/pricing" },
+  { name: "Free Tools", href: "/tools" },
   { name: "About", href: "/about" },
   { name: "Blog", href: "/blog" },
 ];
@@ -107,7 +109,8 @@ export function Navbar() {
   const megaMenuRef = useRef<HTMLDivElement>(null);
   const servicesBtnRef = useRef<HTMLButtonElement>(null);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const [whatsappHref, setWhatsappHref] = useState("https://wa.me/919161881100");
+  const activeService = getWhatsAppServiceForPath(pathname);
+  const whatsappHref = buildWhatsAppUrl({ serviceKey: activeService, pagePath: pathname });
 
   const handleMouseEnter = () => {
     if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
@@ -120,16 +123,15 @@ export function Navbar() {
     }, 150);
   };
 
+  // Close menus after navigation without setting state during the effect flush.
   useEffect(() => {
-    setWhatsappHref(getPrefilledWhatsAppUrl());
-  }, [pathname]);
-
-  // Close menus on page route changes
-  useEffect(() => {
-    setIsMegaOpen(false);
-    setIsMobileOpen(false);
-    setIsMobileServicesOpen(false);
-    setIsMobileSolutionsOpen(false);
+    const frame = requestAnimationFrame(() => {
+      setIsMegaOpen(false);
+      setIsMobileOpen(false);
+      setIsMobileServicesOpen(false);
+      setIsMobileSolutionsOpen(false);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   // Scroll detection for border divider
@@ -266,7 +268,7 @@ export function Navbar() {
             {/* Direct Phone Number (Visible on Desktop) */}
             <a
               href="tel:+919161881100"
-              onClick={() => trackPhoneClick("+919161881100")}
+              onClick={() => trackPhoneClick()}
               className="hidden xl:flex items-center gap-2 font-mono text-[13px] text-neutral-300 hover:text-white transition-colors"
               aria-label="Call Nexudyam: +91 91618 81100"
             >
@@ -275,12 +277,15 @@ export function Navbar() {
             </a>
 
             {/* Primary CTA Button (High-contrast pure white pill with black text - NO BLUE) */}
-            <Link
-              href="/contact"
-              className="h-[38px] px-5 rounded-full bg-white hover:bg-neutral-100 text-black text-[13.5px] font-semibold ring-1 ring-white/25 shadow-sm transition-all duration-150 flex items-center justify-center hover:scale-[1.02] active:scale-[0.98]"
+            <a
+              href={buildWhatsAppUrl({ message: "Hi Nexudyam, I would like to discuss a free audit of my website and marketing. Please share a suitable time for a no-obligation consultation." })}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick({ eventType: "audit", buttonLocation: "desktop_navigation", serviceName: getWhatsAppServiceName(activeService) })}
+              className="h-11 px-5 rounded-full bg-white hover:bg-neutral-100 text-black text-sm font-semibold ring-1 ring-white/25 shadow-sm transition-all duration-150 flex items-center justify-center hover:scale-[1.02] active:scale-[0.98]"
             >
               Free Audit
-            </Link>
+            </a>
 
             {/* Mobile Hamburger Button */}
             <button
@@ -391,19 +396,21 @@ export function Navbar() {
                       </h4>
                       
                       <p className="text-[12.5px] text-neutral-300 leading-relaxed mt-2.5">
-                        We audit your ad hooks, landing page conversion friction, and multi-city search visibility. 24-hr turnaround.
+                        Start with a no-obligation WhatsApp conversation about your website, ads or search visibility.
                       </p>
                     </div>
 
                     <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between">
-                      <Link
-                        href="/contact"
-                        onClick={() => setIsMegaOpen(false)}
+                      <a
+                        href={buildWhatsAppUrl({ message: "Hi Nexudyam, I would like to discuss a free audit of my website and marketing. Please share a suitable time for a no-obligation consultation." })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => { trackWhatsAppClick({ eventType: "audit", buttonLocation: "services_menu_audit" }); setIsMegaOpen(false); }}
                         className="text-xs font-semibold text-white hover:text-neutral-300 flex items-center gap-1 group-hover:translate-x-1 transition-transform"
                       >
-                        Claim your free audit
+                        Discuss on WhatsApp
                         <ArrowRight size={12} />
-                      </Link>
+                      </a>
                       <span className="text-[11px] font-mono text-neutral-400">100% Free</span>
                     </div>
                   </div>
@@ -610,6 +617,21 @@ export function Navbar() {
               <ArrowRight size={20} className="text-neutral-500 group-hover:text-white transition-colors" />
             </Link>
 
+            {/* 07 Free Tools */}
+            <Link
+              href="/tools"
+              onClick={() => setIsMobileOpen(false)}
+              className="border-b border-white/10 pb-4 flex items-center justify-between group"
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs font-semibold text-neutral-400">07</span>
+                <span className="font-display text-3xl font-bold tracking-tight text-white group-hover:text-neutral-200 transition-colors">
+                  Free Tools
+                </span>
+              </div>
+              <ArrowRight size={20} className="text-neutral-500 group-hover:text-white transition-colors" />
+            </Link>
+
           </div>
 
           {/* Bottom Actions: Phone, WhatsApp, and Primary Audit CTA (NO BLUE) */}
@@ -618,7 +640,7 @@ export function Navbar() {
               <a
                 href="tel:+919161881100"
                 onClick={() => {
-                  trackPhoneClick("+919161881100");
+                  trackPhoneClick();
                   setIsMobileOpen(false);
                 }}
                 className="flex items-center justify-center gap-2 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-white text-xs font-medium hover:bg-white/10 transition-colors"
@@ -632,7 +654,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => {
-                  trackWhatsAppClick({ page_path: pathname, phone_number: "+919161881100" });
+                  trackWhatsAppClick({ eventType: activeService ? "service" : "general", serviceName: getWhatsAppServiceName(activeService), buttonLocation: "mobile_navigation" });
                   setIsMobileOpen(false);
                 }}
                 className="flex items-center justify-center gap-2 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-white text-xs font-medium hover:bg-white/10 transition-colors"
@@ -642,13 +664,15 @@ export function Navbar() {
               </a>
             </div>
 
-            <Link
-              href="/contact"
-              onClick={() => setIsMobileOpen(false)}
-              className="w-full py-3.5 rounded-full bg-white hover:bg-neutral-100 text-black font-bold text-sm text-center shadow-lg transition-colors"
+            <a
+              href={buildWhatsAppUrl({ message: "Hi Nexudyam, I would like to discuss a free audit of my website and marketing. Please share a suitable time for a no-obligation consultation." })}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => { trackWhatsAppClick({ eventType: "audit", buttonLocation: "mobile_navigation_audit" }); setIsMobileOpen(false); }}
+              className="flex min-h-12 w-full items-center justify-center rounded-full bg-white px-4 py-3.5 text-center text-sm font-bold text-black shadow-lg transition-colors hover:bg-neutral-100"
             >
-              Get Free 5-Point Lead Audit
-            </Link>
+              Get Free Audit on WhatsApp
+            </a>
           </div>
 
         </div>

@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { ShoppingBag, CreditCard, Truck, TrendingUp, CheckCircle2, ArrowRight } from "lucide-react";
+import { ShoppingBag, CreditCard, Truck, TrendingUp } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { WHATSAPP_URL } from "@/lib/constants";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -57,17 +57,9 @@ export default function EcomWebsitesPage() {
               E-commerce &amp; Shopify Website Development
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-              Turn your retail business into a 24/7 selling machine. We design custom, high-converting Shopify e-commerce stores with automated payment gateways, shipping integrations, and mobile-first checkouts.
+              We design Shopify e-commerce stores with payment gateway setup, shipping integrations and mobile-first checkout experiences.
             </p>
-            <a 
-              href={WHATSAPP_URL} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-foreground text-white px-8 py-4 rounded-full font-bold hover:bg-brand transition-colors shadow-lg"
-            >
-              <span>Build Your Shopify Store</span>
-              <ArrowRight size={18} />
-            </a>
+            <WhatsAppButton text="Build Your Shopify Store" serviceKey="ecommerce" eventType="service" buttonLocation="ecommerce_hero" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-foreground px-8 py-4 font-bold text-background shadow-lg transition-colors hover:bg-brand" />
           </div>
 
           {/* Features Grid */}
@@ -134,7 +126,7 @@ export default function EcomWebsitesPage() {
               <div className="relative z-10 p-6 md:p-8 backdrop-blur-md bg-black/60 border border-white/10 m-4 rounded-xl">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                  <span className="text-xs uppercase tracking-wider font-mono text-neutral-300 font-semibold">Verified Shopify Architecture</span>
+                  <span className="text-xs uppercase tracking-wider font-mono text-neutral-300 font-semibold">Illustrative Shopify demonstration</span>
                 </div>
                 <p className="font-display font-bold text-xl text-white">Turnkey E-commerce Launchpad</p>
                 <p className="text-sm text-neutral-300 mt-1">
@@ -160,14 +152,7 @@ export default function EcomWebsitesPage() {
                 <p className="font-bold text-foreground">Ready to start selling online?</p>
                 <p className="text-sm text-muted-foreground">Talk to our Shopify experts today for a free estimate.</p>
               </div>
-              <a 
-                href={WHATSAPP_URL} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="bg-brand text-white px-6 py-3 rounded-full font-bold hover:bg-brand-dark transition-colors text-sm"
-              >
-                Chat with Shopify Specialist
-              </a>
+              <WhatsAppButton text="Chat with Shopify Specialist" serviceKey="ecommerce" eventType="service" buttonLocation="ecommerce_content_cta" className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-dark" />
             </div>
           </div>
         </div>

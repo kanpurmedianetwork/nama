@@ -1,12 +1,13 @@
-import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { LeadForm } from "@/components/ui/LeadForm";
-import { WHATSAPP_URL, CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/constants";
+import { WhatsAppRequirementBuilder } from "@/components/ui/WhatsAppRequirementBuilder";
+import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/constants";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Contact Nexudyam | Growth Marketing Support",
-  description: "Reach Nexudyam on WhatsApp, call +91-9161881100, or fill our contact form. We respond within 4 hours on business days.",
+  description: "Contact Nexudyam directly on WhatsApp or call +91-9161881100 to discuss website, marketing and branding services.",
   path: "/contact",
 });
 
@@ -39,7 +40,7 @@ export default function ContactPage() {
               Contact Our Growth &amp; Strategy Team
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Let&apos;s talk about your business growth. Whether you need digital marketing, web design, or paid advertising help, we are here to support your journey. Reach out to us directly or fill out the form below.
+              Let&apos;s talk about your business growth. Choose an optional service, budget or timeline and continue directly to WhatsApp. Your selections stay in your browser until you open the chat.
             </p>
           </div>
 
@@ -55,7 +56,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="font-bold text-foreground">Phone / WhatsApp</p>
-                      <a href={WHATSAPP_URL} className="text-muted-foreground hover:text-brand transition-colors block mt-1">{CONTACT_PHONE}</a>
+                      <a href="tel:+919161881100" className="text-muted-foreground hover:text-brand transition-colors block mt-1">{CONTACT_PHONE}</a>
                     </div>
                   </li>
                   <li className="flex items-start">
@@ -95,22 +96,14 @@ export default function ContactPage() {
                 </ul>
                 
                 <div className="mt-8 pt-8 border-t border-border">
-                  <a 
-                    href={WHATSAPP_URL} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="w-full bg-foreground text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-brand-dark transition-colors shadow-md"
-                  >
-                    <MessageCircle size={20} />
-                    Chat on WhatsApp
-                  </a>
+                  <WhatsAppButton text="Chat on WhatsApp" buttonLocation="contact_information" className="w-full min-h-12 bg-foreground text-background py-3 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-brand-dark transition-colors shadow-md" />
                 </div>
               </div>
             </div>
 
-            {/* Reusable Lead Capture Form instead of Tally button */}
+            {/* Optional requirement selections are encoded locally into a WhatsApp draft. */}
             <div className="lg:col-span-3 flex flex-col justify-center">
-              <LeadForm />
+              <WhatsAppRequirementBuilder />
             </div>
           </div>
         </div>

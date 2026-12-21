@@ -2,7 +2,7 @@ import React from "react";
 
 export interface JsonLdProps {
   type?: string;
-  data: Record<string, any>;
+  data: Record<string, unknown>;
 }
 
 export function JsonLd({ type, data }: JsonLdProps) {

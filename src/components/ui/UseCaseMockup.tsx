@@ -8,18 +8,13 @@ import {
   MessageSquare, 
   CheckCircle2, 
   ShieldCheck, 
-  Truck, 
   Clock, 
   ArrowRight,
-  Sparkles,
   ShoppingBag,
   Download,
   FileText,
   Calendar,
   Compass,
-  Utensils,
-  Wrench,
-  Camera,
   Play
 } from "lucide-react";
 
@@ -88,7 +83,7 @@ function ReelPlayerView({ reel, industry }: { reel: { video: string; poster: str
   };
 
   return (
-    <div className="relative max-w-xs sm:max-w-sm mx-auto select-none">
+    <div aria-label={`${industry} illustrative reel preview`} className="relative max-w-xs sm:max-w-sm mx-auto select-none">
       <div className="bg-neutral-950 p-2.5 sm:p-3 rounded-[36px] sm:rounded-[40px] border-4 border-neutral-800 shadow-2xl overflow-hidden">
         {/* Dynamic Island */}
         <div className="w-28 h-4 bg-neutral-900 rounded-full mx-auto mb-2.5 flex items-center justify-center">
@@ -98,9 +93,9 @@ function ReelPlayerView({ reel, industry }: { reel: { video: string; poster: str
 
         {/* Video Screen */}
         <div className="relative aspect-[9/16] rounded-[24px] sm:rounded-[28px] overflow-hidden bg-black group cursor-pointer" onClick={togglePlay}>
-          <video
+<video
             ref={videoRef}
-            src={reel.video}
+            preload="none"
             poster={reel.poster}
             playsInline
             controls
@@ -152,7 +147,10 @@ export function UseCaseMockup({ slug, industry = "Industry Use Case", className 
   const reel = SLUG_TO_REEL[slug];
 
   return (
-    <div className={`space-y-6 ${className}`}>
+    <div className={`space-y-3 ${className}`}>
+      <p className="mx-auto w-fit max-w-full rounded-full border border-border bg-surface px-3 py-1.5 text-center text-xs leading-relaxed text-muted-foreground">
+        Illustrative demonstration — sample interface, not client results
+      </p>
       {reel && (
         <div className="flex items-center justify-center">
           <div className="inline-flex p-1 bg-neutral-100 rounded-full border border-neutral-200/80 shadow-2xs">
@@ -198,7 +196,7 @@ export function UseCaseMockup({ slug, industry = "Industry Use Case", className 
  */
 function ClinicMockup({ industry, className = "" }: { industry: string; className?: string }) {
   return (
-    <div className={`relative max-w-md mx-auto select-none ${className}`}>
+    <div aria-label={`${industry} illustrative demonstration`} className={`relative max-w-md mx-auto select-none ${className}`}>
       <div className="bg-neutral-950 p-3 sm:p-4 rounded-[36px] border-4 border-neutral-800 shadow-2xl">
         <div className="w-28 h-4 bg-neutral-900 rounded-full mx-auto mb-3 flex items-center justify-center">
           <div className="w-3 h-3 rounded-full bg-neutral-800 mr-2" />
@@ -208,7 +206,7 @@ function ClinicMockup({ industry, className = "" }: { industry: string; classNam
         <div className="bg-neutral-900 rounded-[24px] p-4 text-white space-y-3.5">
           <div className="bg-neutral-800/90 rounded-full px-3.5 py-2 text-xs flex items-center justify-between border border-neutral-700/60">
             <span className="text-neutral-300 truncate">orthopedic doctor / clinic near me</span>
-            <span className="text-emerald-400 font-mono text-[10px] bg-emerald-500/10 px-2 py-0.5 rounded-full">#1 on Maps</span>
+            <span className="text-emerald-400 font-mono text-[10px] bg-emerald-500/10 px-2 py-0.5 rounded-full">Sample listing</span>
           </div>
 
           <div className="bg-neutral-800 p-3.5 rounded-2xl border border-neutral-700 space-y-2">
@@ -225,7 +223,7 @@ function ClinicMockup({ industry, className = "" }: { industry: string; classNam
                       <Star key={i} size={11} fill="currentColor" />
                     ))}
                   </div>
-                  <span className="text-neutral-400 text-[10px]">(142 verified reviews)</span>
+                  <span className="text-neutral-400 text-[10px]">(illustrative)</span>
                 </div>
               </div>
               <span className="text-[10px] font-mono uppercase bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-md font-semibold">
@@ -289,7 +287,7 @@ function ClinicMockup({ industry, className = "" }: { industry: string; classNam
  */
 function SalonMockup({ industry, className = "" }: { industry: string; className?: string }) {
   return (
-    <div className={`relative max-w-md mx-auto select-none ${className}`}>
+    <div aria-label={`${industry} illustrative demonstration`} className={`relative max-w-md mx-auto select-none ${className}`}>
       <div className="bg-neutral-950 p-3 sm:p-4 rounded-[36px] border-4 border-neutral-800 shadow-2xl">
         <div className="w-28 h-4 bg-neutral-900 rounded-full mx-auto mb-3 flex items-center justify-center">
           <div className="w-3 h-3 rounded-full bg-neutral-800 mr-2" />
@@ -366,7 +364,7 @@ function SalonMockup({ industry, className = "" }: { industry: string; className
  */
 function CoachingMockup({ industry, className = "" }: { industry: string; className?: string }) {
   return (
-    <div className={`relative max-w-md mx-auto select-none ${className}`}>
+    <div aria-label={`${industry} illustrative demonstration`} className={`relative max-w-md mx-auto select-none ${className}`}>
       <div className="bg-neutral-950 p-3 sm:p-4 rounded-[36px] border-4 border-neutral-800 shadow-2xl">
         <div className="w-28 h-4 bg-neutral-900 rounded-full mx-auto mb-3 flex items-center justify-center">
           <div className="w-3 h-3 rounded-full bg-neutral-800 mr-2" />
@@ -406,7 +404,7 @@ function CoachingMockup({ industry, className = "" }: { industry: string; classN
                 <span>NEET-2026-Course-Matrix.pdf (2.8 MB)</span>
               </div>
               <p className="text-[11px] text-neutral-300">
-                Delivered instantly to parent&apos;s WhatsApp within 10 seconds of form submission.
+                Example WhatsApp handoff shown for illustration only.
               </p>
             </div>
 
@@ -418,7 +416,7 @@ function CoachingMockup({ industry, className = "" }: { industry: string; classN
 
           <div className="text-center pt-1">
             <span className="text-[11px] text-neutral-400 font-mono">
-              Setup: High-Intent Google Search + WhatsApp CRM Auto-Dispatcher
+              Illustrative setup: Google Search + WhatsApp enquiry path
             </span>
           </div>
         </div>
@@ -433,7 +431,7 @@ function CoachingMockup({ industry, className = "" }: { industry: string; classN
  */
 function RealEstateMockup({ industry, className = "" }: { industry: string; className?: string }) {
   return (
-    <div className={`relative max-w-md mx-auto select-none ${className}`}>
+    <div aria-label={`${industry} illustrative demonstration`} className={`relative max-w-md mx-auto select-none ${className}`}>
       <div className="bg-neutral-950 p-3 sm:p-4 rounded-[36px] border-4 border-neutral-800 shadow-2xl">
         <div className="w-28 h-4 bg-neutral-900 rounded-full mx-auto mb-3 flex items-center justify-center">
           <div className="w-3 h-3 rounded-full bg-neutral-800 mr-2" />
@@ -481,7 +479,7 @@ function RealEstateMockup({ industry, className = "" }: { industry: string; clas
 
           <div className="text-center pt-1">
             <span className="text-[11px] text-neutral-400 font-mono">
-              Setup: Meta Carousel Ads + Qualification Form + Site Visit CRM
+              Illustrative setup: Meta Ads + WhatsApp site-visit discussion
             </span>
           </div>
         </div>
@@ -496,7 +494,7 @@ function RealEstateMockup({ industry, className = "" }: { industry: string; clas
  */
 function RestaurantMockup({ industry, className = "" }: { industry: string; className?: string }) {
   return (
-    <div className={`relative max-w-md mx-auto select-none ${className}`}>
+    <div aria-label={`${industry} illustrative demonstration`} className={`relative max-w-md mx-auto select-none ${className}`}>
       <div className="bg-neutral-950 p-3 sm:p-4 rounded-[36px] border-4 border-neutral-800 shadow-2xl">
         <div className="w-28 h-4 bg-neutral-900 rounded-full mx-auto mb-3 flex items-center justify-center">
           <div className="w-3 h-3 rounded-full bg-neutral-800 mr-2" />
@@ -578,7 +576,7 @@ function RestaurantMockup({ industry, className = "" }: { industry: string; clas
  */
 function D2CMockup({ industry, className = "" }: { industry: string; className?: string }) {
   return (
-    <div className={`relative max-w-md mx-auto select-none ${className}`}>
+    <div aria-label={`${industry} illustrative demonstration`} className={`relative max-w-md mx-auto select-none ${className}`}>
       <div className="bg-neutral-950 p-3 sm:p-4 rounded-[36px] border-4 border-neutral-800 shadow-2xl">
         <div className="w-28 h-4 bg-neutral-900 rounded-full mx-auto mb-3 flex items-center justify-center">
           <div className="w-3 h-3 rounded-full bg-neutral-800 mr-2" />
@@ -670,7 +668,7 @@ function D2CMockup({ industry, className = "" }: { industry: string; className?:
  */
 function B2BMockup({ industry, className = "" }: { industry: string; className?: string }) {
   return (
-    <div className={`relative max-w-lg mx-auto select-none ${className}`}>
+    <div aria-label={`${industry} illustrative demonstration`} className={`relative max-w-lg mx-auto select-none ${className}`}>
       <div className="bg-neutral-900 rounded-2xl border border-neutral-700 shadow-2xl overflow-hidden text-white">
         <div className="bg-neutral-950 px-4 py-2.5 flex items-center gap-3 border-b border-neutral-800">
           <div className="flex items-center gap-1.5">
@@ -753,7 +751,7 @@ function B2BMockup({ industry, className = "" }: { industry: string; className?:
  */
 function HomeServicesMockup({ industry, className = "" }: { industry: string; className?: string }) {
   return (
-    <div className={`relative max-w-md mx-auto select-none ${className}`}>
+    <div aria-label={`${industry} illustrative demonstration`} className={`relative max-w-md mx-auto select-none ${className}`}>
       <div className="bg-neutral-950 p-3 sm:p-4 rounded-[36px] border-4 border-neutral-800 shadow-2xl">
         <div className="w-28 h-4 bg-neutral-900 rounded-full mx-auto mb-3 flex items-center justify-center">
           <div className="w-3 h-3 rounded-full bg-neutral-800 mr-2" />
@@ -812,7 +810,7 @@ function HomeServicesMockup({ industry, className = "" }: { industry: string; cl
  */
 function GeneralFunnelMockup({ industry, className = "" }: { industry: string; className?: string }) {
   return (
-    <div className={`relative max-w-md mx-auto select-none ${className}`}>
+    <div aria-label={`${industry} illustrative demonstration`} className={`relative max-w-md mx-auto select-none ${className}`}>
       <div className="bg-neutral-950 p-3 sm:p-4 rounded-[36px] border-4 border-neutral-800 shadow-2xl">
         <div className="w-28 h-4 bg-neutral-900 rounded-full mx-auto mb-3 flex items-center justify-center">
           <div className="w-3 h-3 rounded-full bg-neutral-800 mr-2" />
