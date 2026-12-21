@@ -1,8 +1,8 @@
 # 08 — Executive summary
 
-**Project:** Nexudyam.in  
-**Audit date:** 2026-12-20  
-**User-provided baseline:** 0 daily website traffic, 0 daily leads, ₹0 ad budget. This baseline was not independently measured.  
+**Project:** Nexudyam.in
+**Audit date:** 2026-12-20
+**User-provided baseline:** 0 daily website traffic, 0 daily leads, ₹0 ad budget. This baseline was not independently measured.
 **Audit scope:** Current repository and local mobile preview. No application source edits, dependency installs, deploys, or pushes were made for this audit.
 
 ## Bottom line

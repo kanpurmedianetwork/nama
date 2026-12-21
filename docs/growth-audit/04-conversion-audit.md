@@ -1,6 +1,6 @@
 # 04 — Conversion-rate optimization audit
 
-**Audit date:** 2026-12-20  
+**Audit date:** 2026-12-20
 **Scope:** Source review plus local mobile homepage observation at 390×844. No live traffic/conversion data was available, so recommendations are hypotheses to validate, not guaranteed lifts.
 
 ## Findings

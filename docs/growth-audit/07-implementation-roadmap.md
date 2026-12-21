@@ -1,6 +1,6 @@
 # 07 — Prioritized implementation roadmap
 
-**Audit date:** 2026-12-20  
+**Audit date:** 2026-12-20
 **Phase note:** This file is a plan only. The requested audit phase did not change application source, install packages, deploy, or push.
 
 ## Top 10 changes most likely to improve organic traffic and genuine enquiries

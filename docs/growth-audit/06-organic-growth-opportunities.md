@@ -1,6 +1,6 @@
 # 06 — Organic growth opportunities
 
-**Audit date:** 2026-12-20  
+**Audit date:** 2026-12-20
 **Baseline:** User-provided current state is 0 daily traffic, 0 daily leads, ₹0 advertising budget. These figures were not independently measured. The target of 20 genuine enquiries/day is an aspiration, not a result that code alone can guarantee.
 
 ## Opportunity assessment

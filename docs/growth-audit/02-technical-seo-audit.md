@@ -1,6 +1,6 @@
 # 02 — Technical SEO audit
 
-**Audit date:** 2026-12-20  
+**Audit date:** 2026-12-20
 **Scope:** Source, generated route inventory from `next build`, and local preview homepage metadata. Production HTTP behavior and Search Console state were not independently verified.
 
 ## Findings

@@ -1,6 +1,6 @@
 # 03 — Performance audit
 
-**Audit date:** 2026-12-20  
+**Audit date:** 2026-12-20
 **Measurement:** Local Next.js development preview, homepage `/`, mobile viewport 390 × 844 CSS px. Browser Web Vitals instrumentation; this is a lab observation, not field CrUX data or a production score.
 
 ## Measured results

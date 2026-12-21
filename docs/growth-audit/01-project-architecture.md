@@ -1,6 +1,6 @@
 # 01 — Project architecture audit
 
-**Audit date:** 2026-12-20  
+**Audit date:** 2026-12-20
 **Scope:** Repository/source review of the checked-out working tree. No application source was changed for this audit.
 
 ## Architecture snapshot

@@ -1,6 +1,6 @@
 # 05 — Analytics and attribution audit
 
-**Audit date:** 2026-12-20  
+**Audit date:** 2026-12-20
 **Important distinction:** “Configured in source” is not the same as “verified working.” The GTM container itself and all external analytics accounts were outside this repository audit.
 
 ## Inventory
